@@ -288,6 +288,12 @@ body.noresult .empty{display:block}
   .foot .sign{margin-left:auto}
 }
 
+/* 761–900：表格在卡片内横向滚动，避免把版面撑宽 */
+@media screen and (min-width:761px) and (max-width:900px){
+  .tbl{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .tbl>thead,.tbl>tbody{display:table;width:100%;border-collapse:collapse}
+}
+
 /* ---------- 打印 ---------- */
 @media print{
   :root{--paper:#fff;--card:#fff;--rule:#d6d0c2;--rule-2:#e8e3d6}
@@ -329,12 +335,15 @@ body.noresult .empty{display:block}
     </div>
   </div>
   <nav class="nav" id="nav">
-    <a class="nav__a" href="#c1"><b>01</b><span>极限与无穷小</span><em data-n="c1"></em></a>
+    <a class="nav__a" href="#c1"><b>01</b><span>极限与连续</span><em data-n="c1"></em></a>
     <a class="nav__a" href="#c2"><b>02</b><span>导数与微分</span><em data-n="c2"></em></a>
-    <a class="nav__a" href="#c3"><b>03</b><span>泰勒公式</span><em data-n="c3"></em></a>
+    <a class="nav__a" href="#c3"><b>03</b><span>微分中值定理与导数应用</span><em data-n="c3"></em></a>
     <a class="nav__a" href="#c4"><b>04</b><span>不定积分</span><em data-n="c4"></em></a>
-    <a class="nav__a" href="#c5"><b>05</b><span>三角公式全表</span><em data-n="c5"></em></a>
-    <a class="nav__a" href="#c6"><b>06</b><span>附录·推导与查表</span><em data-n="c6"></em></a>
+    <a class="nav__a" href="#c5"><b>05</b><span>定积分</span><em data-n="c5"></em></a>
+    <a class="nav__a" href="#c6"><b>06</b><span>定积分的应用</span><em data-n="c6"></em></a>
+    <a class="nav__a" href="#c7"><b>07</b><span>微分方程</span><em data-n="c7"></em></a>
+    <a class="nav__a" href="#c8"><b>08</b><span>三角公式全表</span><em data-n="c8"></em></a>
+    <a class="nav__a" href="#c9"><b>09</b><span>附录 · 推导与查表</span><em data-n="c9"></em></a>
   </nav>
 </aside>
 
@@ -342,10 +351,10 @@ body.noresult .empty{display:block}
   <header class="hero">
     <div class="kicker">Calculus I · Cheatsheet</div>
     <h1>高等数学必背手册
-      <small>极限 · 导数与微分 · 泰勒展开 · 不定积分 · 三角公式全表</small>
+      <small>极限与连续 · 导数与微分 · 泰勒展开 · 不定积分 · 定积分 · 微分方程 · 三角公式</small>
     </h1>
     <div class="hero__meta">
-      <span>共 <b id="nTotal">—</b> 张卡片</span>
+      <span>共 <b id="nTotal">—</b> 张卡片 · <b id="nMath">—</b> 条公式</span>
     </div>
   </header>
 
@@ -361,29 +370,60 @@ body.noresult .empty{display:block}
   </div>
 
   <nav class="mnav" id="mnav" aria-label="章节导航">
-    <a href="#c1">01 极限</a>
-    <a href="#c2">02 导数</a>
-    <a href="#c3">03 泰勒</a>
-    <a href="#c4">04 积分</a>
-    <a href="#c5">05 三角</a>
-    <a href="#c6">06 附录</a>
+    <a href="#c1">01 极限与连续</a>
+    <a href="#c2">02 导数与微分</a>
+    <a href="#c3">03 中值定理与应用</a>
+    <a href="#c4">04 不定积分</a>
+    <a href="#c5">05 定积分</a>
+    <a href="#c6">06 定积分应用</a>
+    <a href="#c7">07 微分方程</a>
+    <a href="#c8">08 三角公式</a>
+    <a href="#c9">09 附录</a>
   </nav>
 
   <div class="empty">没有匹配的条目，换个关键词试试。</div>
-  <!-- ================= 01 极限与无穷小 ================= -->
+  <!-- ================= 01 极限与连续 ================= -->
   <section class="ch" id="c1">
     <div class="ch__head">
       <div class="ch__num">01</div>
       <div>
-        <h2 class="ch__h2">极限与无穷小</h2>
-        <p class="ch__sub">§1.6 极限存在准则与两个重要极限 · §1.7 无穷小的比较</p>
+        <h2 class="ch__h2">极限与连续</h2>
+        <p class="ch__sub">§1.1–§1.10 极限定义 · 运算法则 · 两个重要极限 · 等价无穷小 · 连续与间断</p>
       </div>
       <div class="ch__rule"></div>
     </div>
     <div class="grid">
 
+      <article class="card card--wide">
+        <div class="card__h"><span class="card__no">1.1</span><h3>极限的 ε-N / ε-δ 定义</h3></div>
+        <div class="eq"><span class="m">\lim_{n\to\infty}x_n=a\iff \forall\varepsilon>0,\ \exists N,\ n>N\Rightarrow |x_n-a|&lt;\varepsilon</span></div>
+        <div class="eq"><span class="m">\lim_{x\to x_0}f(x)=A\iff \forall\varepsilon>0,\ \exists\delta>0,\ 0&lt;|x-x_0|&lt;\delta\Rightarrow |f(x)-A|&lt;\varepsilon</span></div>
+        <div class="rows">
+          <div class="row"><span class="m">x_n\to a\Rightarrow\{x_n\}\ \text{有界}</span><span class="row__note">反之不成立</span></div>
+          <div class="row"><span class="m">x_n\to a\Rightarrow x_{n_k}\to a</span><span class="row__note">任一子列同极限</span></div>
+          <div class="row"><span class="m">a>0\Rightarrow x_n>0</span><span class="row__note">保号性（n 充分大）</span></div>
+        </div>
+        <p class="hint">ε 是「误差标准」，N / δ 是「从哪一项 / 多近开始」。<b>先给 ε，再找 N 或 δ</b>，顺序别反。收敛数列必有界；有界不一定收敛，如 <span class="m">\{(-1)^n\}</span>。</p>
+      </article>
+
       <article class="card">
-        <div class="card__h"><span class="card__no">1.1</span><h3>夹逼准则</h3></div>
+        <div class="card__h"><span class="card__no">1.2</span><h3>无穷小与无穷大</h3></div>
+        <div class="eq"><span class="m">\lim_{x\to x_0}f(x)=0\iff f(x)\ \text{是无穷小}</span></div>
+        <div class="eq"><span class="m">\lim f(x)=A\iff f(x)=A+\alpha(x),\qquad \alpha(x)\to0</span></div>
+        <div class="eq"><span class="m">f(x)\to\infty\ (f(x)\ne0)\iff \frac1{f(x)}\to0</span></div>
+        <p class="hint">无穷小是<b>极限为 0 的变量</b>，不是「很小的数」；常数中只有 0 是无穷小。<b>无穷小 × 有界量 = 无穷小</b>；同一趋向过程中，无穷小与无穷大互为倒数。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">1.3</span><h3>极限运算法则</h3></div>
+        <div class="eq"><span class="m">\lim(f\pm g)=\lim f\pm\lim g,\qquad \lim(fg)=\lim f\cdot\lim g</span></div>
+        <div class="eq"><span class="m">\lim\frac fg=\frac{\lim f}{\lim g}\quad(\lim g\ne0),\qquad \lim[Cf]=C\lim f</span></div>
+        <div class="eq"><span class="m">|\alpha|\ \text{有界},\ \lim\beta=0\Rightarrow \lim(\alpha\beta)=0</span></div>
+        <p class="hint">前提是右边各个极限都存在。<b>商的法则先看分母极限是否为 0</b>；极限存在性也不能用四则运算倒推——两个不存在的极限相加可能反而存在。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">1.4</span><h3>夹逼准则</h3></div>
         <div class="rows">
           <div class="row"><span class="m">g(x)\le f(x)\le h(x)</span></div>
           <div class="row"><span class="m">\lim g(x)=\lim h(x)=A\ \Longrightarrow\ \lim f(x)=A</span></div>
@@ -396,37 +436,53 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">1.2</span><h3>单调有界准则</h3></div>
+        <div class="card__h"><span class="card__no">1.5</span><h3>单调有界准则</h3></div>
         <div class="eq"><span class="m">\text{单调递增且有上界}\ \Rightarrow\ \text{必有极限}</span></div>
         <div class="eq"><span class="m">\text{单调递减且有下界}\ \Rightarrow\ \text{必有极限}</span></div>
         <p class="hint">递推数列 <span class="m">a_{n+1}=f(a_n)</span> 的标准两步：① 归纳法证单调 + 有界；② 设极限为 <span class="m">A</span>，解方程 <span class="m">A=f(A)</span>。<b>先有界才能设极限</b>，顺序不能反。</p>
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">1.3</span><h3>两个重要极限</h3></div>
+        <div class="card__h"><span class="card__no">1.6</span><h3>两个重要极限</h3></div>
         <div class="eq"><span class="m">\lim_{x\to 0}\frac{\sin x}{x}=1</span></div>
         <div class="eq"><span class="m">\lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{x}=e</span></div>
         <div class="eq"><span class="m">\lim_{x\to 0}(1+x)^{\frac{1}{x}}=e</span></div>
         <p class="hint">推广形式：<span class="m">\lim_{u\to 0}\frac{\sin u}{u}=1</span>、<span class="m">\lim_{u\to\infty}(1+\frac{1}{u})^{u}=e</span>，<span class="m">u</span> 可以是任意表达式。第一式要求<b>弧度制</b>。</p>
       </article>
 
+      <article class="card card--wide">
+        <div class="card__h"><span class="card__no">1.7</span><h3>七类未定式处理</h3></div>
+        <table class="tbl tbl--stack">
+          <thead><tr><th>类型</th><th>处理</th><th>关键</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m">\frac00</span></td><td>等价无穷小、因式分解、通分、有理化、洛必达</td><td>先约去零因子</td></tr>
+            <tr><td><span class="m">\frac{\infty}{\infty}</span></td><td>抓大头（同除最高次幂）、有理化、洛必达</td><td>最高次项之比</td></tr>
+            <tr><td><span class="m">\infty-\infty</span></td><td>分式通分；根式有理化；提取公因式</td><td>化成分式</td></tr>
+            <tr><td><span class="m">0\cdot\infty</span></td><td>取倒数，化为 <span class="m">\frac00</span> 或 <span class="m">\frac{\infty}{\infty}</span> 型</td><td>取倒数</td></tr>
+            <tr><td><span class="m">1^\infty</span></td><td><span class="m">e^{\lim v(u-1)}</span>（见 1.8）</td><td>底→1，指数→∞</td></tr>
+            <tr><td><span class="m">0^0,\ \infty^0</span></td><td>取对数，化为 <span class="m">0\cdot\infty</span></td><td>写成指数形式</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">先判型，再选手段：能等价替换、约分、抓大头的先做，洛必达是兜底。每一步之后都要重新判型。</p>
+      </article>
+
       <article class="card">
-        <div class="card__h"><span class="card__no">1.4</span><h3>1<sup>∞</sup> 型极限</h3></div>
+        <div class="card__h"><span class="card__no">1.8</span><h3>1<sup>∞</sup> 型极限</h3></div>
         <div class="eq"><span class="m">\lim u^{v}=e^{\lim v(u-1)}\qquad (u\to 1,\ v\to\infty)</span></div>
         <p class="hint">来源：<span class="m">u^{v}=e^{v\ln u}</span>，再用 <span class="m">\ln u\sim u-1</span>。三步走：底写成 <span class="m">1+\alpha</span> → 算 <span class="m">v\alpha</span> → 取 <span class="m">e</span> 的幂。</p>
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">1.5</span><h3>常用补充极限</h3></div>
+        <div class="card__h"><span class="card__no">1.9</span><h3>常用补充极限</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\lim_{x\to 0}\frac{k^{x}-1}{x}=\ln k</span><span class="row__note">k 为任意正底数</span></div>
           <div class="row"><span class="m">u\to 1\ \text{时}\ \ln u\sim u-1</span><span class="row__note">用于 1<sup>∞</sup> 型</span></div>
         </div>
-        <p class="hint">这两条撑起 <span class="m">1^{\infty}</span> 型：<span class="m">\ln u\sim u-1</span> 正是 <span class="m">e^{\lim v(u-1)}</span> 的来源。<span class="m">k</span> 为任意正底数，教材多写 <span class="m">a</span>。其余 <span class="m">e^{x}-1</span>、<span class="m">\arcsin x</span>、<span class="m">\arctan x</span> 由 1.7 直接读出，不必单列。</p>
+        <p class="hint">这两条撑起 <span class="m">1^{\infty}</span> 型：<span class="m">\ln u\sim u-1</span> 正是 <span class="m">e^{\lim v(u-1)}</span> 的来源。<span class="m">k</span> 为任意正底数，教材多写 <span class="m">a</span>。其余 <span class="m">e^{x}-1</span>、<span class="m">\arcsin x</span>、<span class="m">\arctan x</span> 由 1.11 直接读出，不必单列。</p>
       </article>
 
       <article class="card card--wide">
-        <div class="card__h"><span class="card__no">1.6</span><h3>无穷小的阶</h3></div>
+        <div class="card__h"><span class="card__no">1.10</span><h3>无穷小的阶</h3></div>
         <table class="tbl tbl--stack">
           <thead><tr><th>lim α/β</th><th>说法</th><th>记号</th><th>例（x→0）</th></tr></thead>
           <tbody>
@@ -440,7 +496,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">1.7</span><h3>等价无穷小 · 一阶</h3></div>
+        <div class="card__h"><span class="card__no">1.11</span><h3>等价无穷小 · 一阶</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin x\sim x</span><span class="m">\tan x\sim x</span></div>
           <div class="row"><span class="m">\arcsin x\sim x</span><span class="m">\arctan x\sim x</span></div>
@@ -453,7 +509,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">1.8</span><h3>等价无穷小 · 二阶</h3></div>
+        <div class="card__h"><span class="card__no">1.12</span><h3>等价无穷小 · 二阶</h3></div>
         <div class="rows">
           <div class="row"><span class="m">1-\cos x\sim \frac{x^{2}}{2}</span></div>
           <div class="row"><span class="m">\sec x-1\sim \frac{x^{2}}{2}</span></div>
@@ -463,7 +519,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">1.9</span><h3>等价无穷小 · 三阶</h3></div>
+        <div class="card__h"><span class="card__no">1.13</span><h3>等价无穷小 · 三阶</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\tan x-\sin x\sim \frac{x^{3}}{2}</span></div>
           <div class="row"><span class="m">\tan x-x\sim \frac{x^{3}}{3}</span><span class="row__note">x−tanx ~ −x³/3</span></div>
@@ -475,13 +531,35 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">1.10</span><h3>替换的边界</h3></div>
+        <div class="card__h"><span class="card__no">1.14</span><h3>替换的边界</h3></div>
         <div class="eq"><span class="m">\lim_{x\to 0}\frac{\tan x-\sin x}{x^{3}}</span></div>
         <div class="rows">
           <div class="row"><span class="m">\times\ \tan x\sim x,\ \sin x\sim x\ \Rightarrow\ 0</span><span class="row__note">错</span></div>
           <div class="row"><span class="m">\checkmark\ \tan x(1-\cos x)\sim x\cdot\frac{x^{2}}{2}=\frac{x^{3}}{2}</span><span class="row__note">对</span></div>
         </div>
         <p class="hint"><b>乘除可整体替换；加减只有在替换后主项不抵消时才安全</b>。吃不准就提公因子，或直接泰勒展开到分母的阶。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">1.15</span><h3>连续与间断</h3></div>
+        <div class="eq"><span class="m">f\ \text{在}\ x_0\ \text{连续}\iff \lim_{x\to x_0}f(x)=f(x_0)</span></div>
+        <div class="eq"><span class="m">\iff f(x_0^-)=f(x_0^+)=f(x_0)</span></div>
+        <div class="rows">
+          <div class="row"><span>第一类</span><span class="row__note">左右极限都存在：相等→可去；不等→跳跃</span></div>
+          <div class="row"><span>第二类</span><span class="row__note">其它：无穷（如 tan）、振荡（如 sin 1/x）</span></div>
+        </div>
+        <p class="hint">初等函数在其<b>定义区间</b>内连续；连续函数的四则运算、复合、反函数仍连续（商要求分母不为 0）。分段函数在分界点：分别算左右极限，再与函数值比较。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">1.16</span><h3>闭区间上连续函数的性质</h3></div>
+        <div class="rows">
+          <div class="row"><span>最值定理</span><span class="row__note"><span class="m">f\in C[a,b]</span> ⇒ 必取到最大值 M 与最小值 m</span></div>
+          <div class="row"><span>有界性定理</span><span class="row__note"><span class="m">f\in C[a,b]</span> ⇒ 存在 K，<span class="m">|f(x)|\le K</span></span></div>
+          <div class="row"><span>零点定理</span><span class="row__note"><span class="m">f(a)f(b)&lt;0</span> ⇒ 存在 <span class="m">\xi\in(a,b)</span>，<span class="m">f(\xi)=0</span></span></div>
+          <div class="row"><span>介值定理</span><span class="row__note">C 在 <span class="m">f(a)</span>、<span class="m">f(b)</span> 之间 ⇒ 存在 <span class="m">\xi\in(a,b)</span>，<span class="m">f(\xi)=C</span></span></div>
+        </div>
+        <p class="hint">前提都是 <b>闭区间 + 连续</b>，缺一不可；零点定理要求端点函数值异号，结论中的 ξ 在开区间内。由最值定理与介值定理，连续函数在 <span class="m">[a,b]</span> 上的值域是 <span class="m">[m,M]</span>。</p>
       </article>
 
     </div>
@@ -493,7 +571,7 @@ body.noresult .empty{display:block}
       <div class="ch__num">02</div>
       <div>
         <h2 class="ch__h2">导数与微分</h2>
-        <p class="ch__sub">§2.1 导数概念 · §2.2 求导法则 · §2.3 高阶导数</p>
+        <p class="ch__sub">§2.1–§2.5 导数概念 · 求导法则 · 高阶导数 · 隐函数与参数方程 · 微分</p>
       </div>
       <div class="ch__rule"></div>
     </div>
@@ -508,7 +586,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">2.2</span><h3>可导 ↔ 连续</h3></div>
+        <div class="card__h"><span class="card__no">2.2</span><h3>可导 ⇒ 连续（反之不然）</h3></div>
         <div class="eq"><span class="m">\text{可导}\ \Longrightarrow\ \text{连续},\qquad \text{连续}\ \nRightarrow\ \text{可导}</span></div>
         <div class="eq"><span class="m">\text{左（右）导数存在}\ \Longrightarrow\ \text{左（右）连续}</span></div>
         <p class="hint">反例：<span class="m">y=|x|</span> 在 <span class="m">x=0</span> 连续但左右导数不等；<span class="m">y=\sqrt[3]{x}</span> 在该点导数无穷。<b>连续是可导的必要不充分条件</b>。</p>
@@ -585,48 +663,123 @@ body.noresult .empty{display:block}
         <p class="hint">系数就是杨辉三角。<b>其中一项是多项式时只需前三项</b>——三次以上导数全为 0，例如 <span class="m">(x^{2}e^{x})^{(20)}</span>。</p>
       </article>
 
+      <article class="card">
+        <div class="card__h"><span class="card__no">2.10</span><h3>隐函数与对数求导</h3></div>
+        <div class="eq"><span class="m">F(x,y)=0\ \Rightarrow\ \frac{\mathrm dy}{\mathrm dx}=-\frac{F_x}{F_y}\quad(F_y\ne0)</span></div>
+        <div class="eq"><span class="m">y=u(x)^{v(x)}\ \Rightarrow\ \frac{y'}{y}=v'\ln u+v\frac{u'}{u}</span></div>
+        <p class="hint">隐函数：方程两边对 x 求导，把 y 看成 x 的函数，凡对 y 求导的项都乘 y′，最后解出 y′；把 y 当常数是对隐函数求导最常见的错。对数求导：多个因子乘除或幂指函数，先取绝对值再取对数。幂指函数也可写成 <span class="m">e^{v\ln u}</span>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">2.11</span><h3>参数方程求导</h3></div>
+        <div class="eq"><span class="m">x=x(t),\ y=y(t)\ \Rightarrow\ \frac{\mathrm dy}{\mathrm dx}=\frac{y'(t)}{x'(t)}</span></div>
+        <div class="eq"><span class="m">\frac{\mathrm d^2y}{\mathrm dx^2}=\frac{\mathrm d}{\mathrm dt}\!\left(\frac{y'}{x'}\right)\Big/x'(t)=\frac{y''x'-y'x''}{(x')^{3}}</span></div>
+        <p class="hint">二阶导不是把 <span class="m">y'/x'</span> 直接再对 t 求一次导：<b>先对 t 求导，再除以 x′(t)</b>。一阶导的结果先化成 t 的函数，再走第二步；x′(t) 记得不为 0。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">2.12</span><h3>相关变化率</h3></div>
+        <div class="eq"><span class="m">y=f(x)\ \Rightarrow\ \frac{\mathrm dy}{\mathrm dt}=f'(x)\frac{\mathrm dx}{\mathrm dt}</span></div>
+        <p class="hint">先写出题中各量之间的关系式，再<b>两边对时间 t 求导</b>（链式法则 + 乘积法则），最后代入该时刻的数值。题目给的是「变化率」就立刻写成 dy/dt、dx/dt；未知的是函数值，先用关系式求出来。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">2.13</span><h3>微分</h3></div>
+        <div class="eq"><span class="m">\Delta y=A\Delta x+o(\Delta x)\iff \mathrm dy=A\Delta x=f'(x_0)\Delta x</span></div>
+        <div class="eq"><span class="m">\mathrm dy=f'(x)\,\mathrm dx,\qquad \Delta x=\mathrm dx</span></div>
+        <div class="eq"><span class="m">f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x</span></div>
+        <p class="hint"><b>一元函数可微 ⇔ 可导</b>。Δy 是函数值的真实改变量，dy 是它的线性主部，<span class="m">\Delta y-\mathrm dy=o(\Delta x)</span>。近似计算时 Δx 越小越好；求导与求微分只差写不写 dx。</p>
+      </article>
+
     </div>
   </section>
-  <!-- ================= 03 泰勒公式 ================= -->
+
+  <!-- ================= 03 微分中值定理与导数应用 ================= -->
   <section class="ch" id="c3">
     <div class="ch__head">
       <div class="ch__num">03</div>
       <div>
-        <h2 class="ch__h2">泰勒公式</h2>
-        <p class="ch__sub">§2.4 泰勒多项式 · 两种余项 · 麦克劳林展开</p>
+        <h2 class="ch__h2">微分中值定理与导数应用</h2>
+        <p class="ch__sub">§3.1–§3.8 中值定理 · 洛必达 · 泰勒公式 · 单调凹凸 · 曲率</p>
       </div>
       <div class="ch__rule"></div>
     </div>
     <div class="grid">
 
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.1</span><h3>罗尔定理</h3></div>
+        <div class="eq"><span class="m">f\in C[a,b],\ f\ \text{在}\ (a,b)\ \text{可导},\ f(a)=f(b)</span></div>
+        <div class="eq"><span class="m">\Longrightarrow\ \exists\,\xi\in(a,b),\ f'(\xi)=0</span></div>
+        <p class="hint">三个条件缺一不可：闭区间连续、开区间可导、端点函数值相等。结论是「至少一个水平切线点」，不是「恰有一个」；<span class="m">f'=0</span> 的点也不一定是极值点。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.2</span><h3>拉格朗日中值定理</h3></div>
+        <div class="eq"><span class="m">f(b)-f(a)=f'(\xi)(b-a),\qquad \xi\in(a,b)</span></div>
+        <div class="eq"><span class="m">f(x+\Delta x)-f(x)=f'(x+\theta\Delta x)\Delta x,\quad 0&lt;\theta&lt;1</span></div>
+        <p class="hint">罗尔定理的「斜置」版。证明不等式或估计差：写成 <span class="m">f(b)-f(a)=f'(\xi)(b-a)</span> 后对 <span class="m">f'(\xi)</span> 放缩。条件仍是闭区间连续、开区间可导（不必再用 <span class="m">f(a)=f(b)</span>）。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.3</span><h3>柯西中值定理</h3></div>
+        <div class="eq"><span class="m">\frac{f(b)-f(a)}{F(b)-F(a)}=\frac{f'(\xi)}{F'(\xi)},\qquad \xi\in(a,b)</span></div>
+        <p class="hint">条件：<span class="m">f,F\in C[a,b]</span>，在 <span class="m">(a,b)</span> 可导，<span class="m">F'(x)\ne0</span>。注意它不是「两个拉格朗日相除」（分子分母的 ξ 未必相同）；<span class="m">F(x)=x</span> 时退化为拉格朗日。它也是洛必达法则的来源。</p>
+      </article>
+
       <article class="card card--wide">
-        <div class="card__h"><span class="card__no">3.1</span><h3>n 阶泰勒多项式</h3></div>
+        <div class="card__h"><span class="card__no">3.4</span><h3>中值定理怎么选</h3></div>
+        <table class="tbl tbl--stack">
+          <thead><tr><th>题目特征</th><th>用哪个</th><th>辅助函数 / 做法</th></tr></thead>
+          <tbody>
+            <tr><td>要证存在 ξ 使含 f′(ξ) 的式子 = 0</td><td>罗尔</td><td>把结论中的 ξ 换成 x 后观察，构造 F(x)</td></tr>
+            <tr><td>出现 f(b)−f(a)、两个函数值之差</td><td>拉格朗日</td><td>一般不用造</td></tr>
+            <tr><td>出现 [f(b)−f(a)]/[F(b)−F(a)]</td><td>柯西</td><td>一般不用造</td></tr>
+            <tr><td>证「某函数是常数」「两函数恒等」</td><td>拉格朗日推论</td><td>证 f′≡0</td></tr>
+            <tr><td>证不等式</td><td>拉格朗日（有时柯西）</td><td>一般不用造</td></tr>
+            <tr><td>f′ 与 f 同时出现</td><td>罗尔 + 指数因子</td><td>乘 <span class="m">e^{\lambda x}</span> 或积分因子</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">统一思路：把要证的结论改写成 <span class="m">F'(\xi)=0</span> 或 <span class="m">\frac{f(b)-f(a)}{b-a}=f'(\xi)</span>，再看是哪一个定理、要不要自己造 F。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.5</span><h3>洛必达法则</h3></div>
+        <div class="eq"><span class="m">\frac00\ \text{或}\ \frac\infty\infty:\quad \lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}</span></div>
+        <div class="rows">
+          <div class="row"><span>条件</span><span class="row__note">f,g→0 或 →∞；去心邻域可导；g′≠0；右端极限存在（或 ∞）</span></div>
+          <div class="row"><span>不是未定式</span><span class="row__note">先化形为 0/0 或 ∞/∞，其它型不能直接用</span></div>
+        </div>
+        <p class="hint">每用一次都要重新检查是否仍为 <span class="m">0/0</span> 或 <span class="m">\infty/\infty</span>；能约分、能用等价无穷小的先做。右端极限不存在（如震荡）时，不能据此说原极限不存在。</p>
+      </article>
+
+      <article class="card card--wide">
+        <div class="card__h"><span class="card__no">3.6</span><h3>n 阶泰勒多项式</h3></div>
         <div class="eq"><span class="m">P_n(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^{2}+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^{n}</span></div>
         <p class="hint">要求到 <span class="m">n</span> 阶导，<b>每一项都除以对应的阶乘</b>，<span class="m">x_0</span> 处取的是各阶导数值而不是导函数。</p>
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">3.2</span><h3>拉格朗日余项</h3></div>
+        <div class="card__h"><span class="card__no">3.7</span><h3>拉格朗日余项</h3></div>
         <div class="eq"><span class="m">R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}</span></div>
         <div class="eq"><span class="m">\xi=x_0+\theta(x-x_0),\quad 0&lt;\theta&lt;1</span></div>
         <p class="hint"><b>给的是精确表达式</b>，用于证明不等式、估计误差。要写成它，<span class="m">f</span> 必须 <span class="m">n+1</span> 阶可导。</p>
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">3.3</span><h3>佩亚诺余项</h3></div>
+        <div class="card__h"><span class="card__no">3.8</span><h3>佩亚诺余项</h3></div>
         <div class="eq"><span class="m">R_n(x)=o\!\left((x-x_0)^{n}\right)</span></div>
         <p class="hint">只给<b>阶的估计</b>、不给具体值。<b>求极限用它最快</b>，因为不必知道余项长什么样，只要 <span class="m">f</span> 在 <span class="m">x_0</span> 处 <span class="m">n</span> 阶可导。</p>
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">3.4</span><h3>麦克劳林公式</h3></div>
+        <div class="card__h"><span class="card__no">3.9</span><h3>麦克劳林公式</h3></div>
         <div class="eq"><span class="m">f(x)=f(0)+f'(0)x+\frac{f''(0)}{2!}x^{2}+\cdots+\frac{f^{(n)}(0)}{n!}x^{n}+R_n(x)</span></div>
         <div class="eq"><span class="m">R_n(x)=\frac{f^{(n+1)}(\theta x)}{(n+1)!}x^{n+1},\quad 0&lt;\theta&lt;1</span></div>
-        <p class="hint">就是 <span class="m">x_0=0</span> 的泰勒公式，<span class="m">\xi=\theta x</span>。考试里 90% 的展开都是它；e<sup>x</sup>、sin x、cos x 等各函数的<b>具体余项形式</b>见 3.5。</p>
+        <p class="hint">就是 <span class="m">x_0=0</span> 的泰勒公式，<span class="m">\xi=\theta x</span>。考试里 90% 的展开都是它；e<sup>x</sup>、sin x、cos x 等各函数的<b>具体余项形式</b>见 3.10。</p>
       </article>
 
       <article class="card card--wide">
-        <div class="card__h"><span class="card__no">3.5</span><h3>七个常用展开式</h3></div>
+        <div class="card__h"><span class="card__no">3.10</span><h3>七个常用展开式</h3></div>
         <div class="rows">
           <div class="row"><span class="m">e^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\cdots+\frac{x^{n}}{n!}+o(x^{n})</span><span class="row__note">任意 x</span></div>
           <div class="row"><span class="m">\sin x=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\cdots+(-1)^{n-1}\frac{x^{2n-1}}{(2n-1)!}+o(x^{2n})</span><span class="row__note">奇函数·只奇次</span></div>
@@ -634,7 +787,7 @@ body.noresult .empty{display:block}
           <div class="row"><span class="m">\ln(1+x)=x-\frac{x^{2}}{2}+\frac{x^{3}}{3}-\cdots+(-1)^{n-1}\frac{x^{n}}{n}+o(x^{n})</span><span class="row__note">−1&lt;x≤1</span></div>
           <div class="row"><span class="m">(1+x)^{\alpha}=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^{2}+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^{n}+o(x^{n})</span><span class="row__note">|x|&lt;1</span></div>
           <div class="row"><span class="m">\frac{1}{1-x}=1+x+x^{2}+\cdots+x^{n}+o(x^{n})</span><span class="row__note">|x|&lt;1</span></div>
-          
+
           <div class="row"><span class="m">\tan x=x+\frac{x^{3}}{3}+\frac{2x^{5}}{15}+o(x^{5})</span><span class="row__note">记到 x⁵ 足够</span></div>
         </div>
         <p class="hint"><b>符号口诀</b>：<span class="m">\sin</span> 从 <span class="m">x</span> 起、正负交替、阶乘分母；<span class="m">\cos</span> 从 1 起、同上；<span class="m">\ln(1+x)</span> 各项分母是<b>次数本身</b>（无阶乘）；<span class="m">(1+x)^{\alpha}</span> 分子是一串递减因子。</p>
@@ -654,13 +807,69 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">3.6</span><h3>用展开求极限的三条经验</h3></div>
+        <div class="card__h"><span class="card__no">3.11</span><h3>用展开求极限的三条经验</h3></div>
         <div class="eq"><span class="m">\text{展开到分母的阶即可，多展开是浪费}</span></div>
         <p class="hint">
           <b>①</b> 分母是 <span class="m">x^{k}</span>，分子展开到 <span class="m">x^{k}</span>；<br>
           <b>②</b> 首项相消说明阶数不够，<b>再展一阶</b>，别急着下结论；<br>
-          <b>③</b> 先化简再用：<span class="m">1-\cos x,\ e^{x}-1-x,\ \ln(1+x)-x</span> 本身就是二阶项，直接套 1.8 更快。
+          <b>③</b> 先化简再用：<span class="m">1-\cos x,\ e^{x}-1-x,\ \ln(1+x)-x</span> 本身就是二阶项，直接套 1.12 更快。
         </p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.12</span><h3>单调区间</h3></div>
+        <div class="rows">
+          <div class="row"><span class="m">f'(x)>0\ \text{在}\ (a,b)\ \Rightarrow\ f\ \text{单调递增}</span></div>
+          <div class="row"><span class="m">f'(x)&lt;0\ \text{在}\ (a,b)\ \Rightarrow\ f\ \text{单调递减}</span></div>
+          <div class="row"><span>临界点</span><span class="row__note">f′(x)=0 或 f′(x) 不存在的点</span></div>
+        </div>
+        <p class="hint">三步：定义域 → 求 f′ 并找零点与不存在点 → 列表判 f′ 的符号。单调性只由 f′ 的符号决定，与 f′ 的大小无关；个别点上 f′=0 不影响严格单调。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.13</span><h3>极值与最值</h3></div>
+        <div class="eq"><span class="m">x_0\ \text{为区间内部的极值点}\ \Rightarrow\ f'(x_0)=0\ \text{或}\ f'(x_0)\ \text{不存在}</span></div>
+        <div class="rows">
+          <div class="row"><span>第一充分条件</span><span class="row__note">f′ 在 x₀ 左右变号：+→− 极大；−→+ 极小</span></div>
+          <div class="row"><span>第二充分条件</span><span class="row__note">f′(x₀)=0：f″(x₀)&lt;0 极大；f″(x₀)>0 极小</span></div>
+        </div>
+        <p class="hint">闭区间上求最值：比较所有<b>驻点、不可导点、端点</b>的函数值。实际问题若区间内部只有一个驻点，且由实际意义知最值存在，则它就是所求。极值 ≠ 最值；端点不叫极值点；f″=0 时第二判别法失效。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.14</span><h3>凹凸性与拐点</h3></div>
+        <div class="rows">
+          <div class="row"><span class="m">f''(x)>0\ \text{在}\ (a,b)\ \Rightarrow\ \text{曲线凹（向上凹）}</span></div>
+          <div class="row"><span class="m">f''(x)&lt;0\ \text{在}\ (a,b)\ \Rightarrow\ \text{曲线凸（向上凸）}</span></div>
+          <div class="row"><span>拐点</span><span class="row__note">连续曲线上凹凸性改变的点，坐标 (x₀,f(x₀))</span></div>
+          <div class="row"><span>候选点</span><span class="row__note">f″(x₀)=0 或 f″(x₀) 不存在</span></div>
+        </div>
+        <p class="hint">拐点必须是<b>点</b>，要写坐标；f″=0 只是候选，f″ 在该点两侧变号才成立。凹凸看 f″ 的符号，单调看 f′ 的符号，别混。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.15</span><h3>渐近线</h3></div>
+        <div class="rows">
+          <div class="row"><span>铅直渐近线</span><span class="row__note">x→x₀ 时 f(x)→∞（左或右一侧即可）</span></div>
+          <div class="row"><span>水平渐近线</span><span class="row__note">x→+∞ 或 x→−∞ 时 f(x)→b</span></div>
+          <div class="row"><span>斜渐近线</span><span class="row__note">k=lim f(x)/x，b=lim [f(x)−kx]</span></div>
+        </div>
+        <div class="eq"><span class="m">x\to+\infty:\ (k_1,b_1);\qquad x\to-\infty:\ (k_2,b_2)</span></div>
+        <p class="hint">x→+∞ 与 x→−∞ 要<b>分开求</b>，两条斜渐近线可以不同；只需一侧存在也算有。含分式、对数的函数先找无定义点 / 分母零点，判断铅直渐近线。k=0 时斜渐近线退化为水平渐近线。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.16</span><h3>曲率与弧微分</h3></div>
+        <div class="eq"><span class="m">\mathrm ds=\sqrt{1+(y')^{2}}\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">K=\frac{|y''|}{\left(1+(y')^{2}\right)^{3/2}},\qquad R=\frac1K</span></div>
+        <div class="eq"><span class="m">x=x(t),\ y=y(t):\qquad K=\frac{|x'y''-x''y'|}{(x'^2+y'^2)^{3/2}}</span></div>
+        <p class="hint">曲率 K 衡量弯曲程度，圆的曲率 <span class="m">K=1/R</span>，直线的曲率为 0；<b>曲率半径</b> <span class="m">R=1/K</span>。参数式分子是 <span class="m">x'y''-x''y'</span> 的绝对值。当 <span class="m">|y'|\ll1</span> 时 <span class="m">K\approx|y''|</span>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">3.17</span><h3>方程近似解</h3></div>
+        <div class="eq"><span class="m">x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}</span></div>
+        <p class="hint">二分法：<span class="m">f\in C[a,b]</span> 且 <span class="m">f(a)f(b)&lt;0</span>，不断取中点缩小有根区间。牛顿法（切线法）从初值 x₀ 出发迭代，用切线代替曲线；要求 <span class="m">f'(x_n)\ne0</span>，初值选不好可能发散。</p>
       </article>
 
     </div>
@@ -824,20 +1033,402 @@ body.noresult .empty{display:block}
 
     </div>
   </section>
-  <!-- ================= 05 三角公式全表 ================= -->
+
+  <!-- ================= 05 定积分 ================= -->
   <section class="ch" id="c5">
     <div class="ch__head">
       <div class="ch__num">05</div>
       <div>
-        <h2 class="ch__h2">三角公式全表</h2>
-        <p class="ch__sub">十二组 · 积分里用得上的都在这里</p>
+        <h2 class="ch__h2">定积分</h2>
+        <p class="ch__sub">§5.1–§5.4 定义与性质 · 微积分基本公式 · 换元与分部 · 反常积分</p>
       </div>
       <div class="ch__rule"></div>
     </div>
     <div class="grid">
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.1</span><h3>基本关系</h3></div>
+        <div class="card__h"><span class="card__no">5.1</span><h3>定积分的定义</h3></div>
+        <div class="eq"><span class="m">\int_a^b f(x)\,\mathrm dx=\lim_{\lambda\to0}\sum_{i=1}^{n}f(\xi_i)\Delta x_i,\qquad \lambda=\max_i\Delta x_i</span></div>
+        <div class="rows">
+          <div class="row"><span>四步</span><span class="row__note">分割 → 近似 → 求和 → 取极限</span></div>
+          <div class="row"><span class="m">\int_a^b f=\lim_{n\to\infty}\frac{b-a}{n}\sum_{i=1}^n f\!\left(a+i\frac{b-a}{n}\right)</span><span class="row__note">等分特例</span></div>
+          <div class="row"><span class="m">\lim_{n\to\infty}\frac1n\sum_{i=1}^n f\!\left(\frac in\right)=\int_0^1 f(x)\,\mathrm dx</span><span class="row__note">数列极限转积分</span></div>
+        </div>
+        <p class="hint">定积分是一个<b>数</b>，它只与 f 和区间 [a,b] 有关，与积分变量记作什么无关。可积时极限与分法、ξᵢ 的取法都无关。用定义算 n 项和的极限：先凑出 <span class="m">\frac1n</span> 与 <span class="m">\frac in</span>（或 <span class="m">\frac{b-a}{n}</span> 与 <span class="m">a+i\frac{b-a}{n}</span>）。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.2</span><h3>可积的充分条件</h3></div>
+        <div class="rows">
+          <div class="row"><span class="m">f\in C[a,b]\ \Rightarrow\ f\ \text{可积}</span></div>
+          <div class="row"><span class="m">f\ \text{有界，且仅有有限个间断点}\ \Rightarrow\ f\ \text{可积}</span></div>
+          <div class="row"><span class="m">f\ \text{有界且单调}\ \Rightarrow\ f\ \text{可积}</span></div>
+        </div>
+        <p class="hint">可积的必要条件是<b>有界</b>；无界必不可积。可积不要求连续：连续是充分条件，不连续但只有有限个间断点的有界函数也可积。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.3</span><h3>定积分的八条性质</h3></div>
+        <div class="eq"><span class="m">\int_a^a f=0,\qquad \int_b^a f=-\int_a^b f</span></div>
+        <div class="eq"><span class="m">\int_a^b(\alpha f+\beta g)\,\mathrm dx=\alpha\int_a^b f\,\mathrm dx+\beta\int_a^b g\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">\int_a^b f\,\mathrm dx=\int_a^c f\,\mathrm dx+\int_c^b f\,\mathrm dx\qquad(c\ \text{任意})</span></div>
+        <div class="eq"><span class="m">\int_a^b 1\,\mathrm dx=b-a</span></div>
+        <div class="rows">
+          <div class="row"><span class="m">f\ge0\Rightarrow\int_a^b f\ge0</span><span class="row__note">保号性（a&lt;b）</span></div>
+          <div class="row"><span class="m">f\le g\Rightarrow\int_a^b f\le\int_a^b g</span><span class="row__note">比较定理</span></div>
+          <div class="row"><span class="m">m(b-a)\le\int_a^b f\le M(b-a)</span><span class="row__note">估值定理</span></div>
+          <div class="row"><span class="m">\left|\int_a^b f\,\mathrm dx\right|\le\int_a^b|f|\,\mathrm dx</span><span class="row__note">绝对值不等式</span></div>
+        </div>
+        <p class="hint">保号、比较、估值都默认 <span class="m">a&lt;b</span>；若 <span class="m">a&gt;b</span>，交换上下限要变号，不等式方向也随之反转。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.4</span><h3>定积分中值定理</h3></div>
+        <div class="eq"><span class="m">f\in C[a,b]\ \Rightarrow\ \exists\,\xi\in[a,b],\quad \int_a^b f(x)\,\mathrm dx=f(\xi)(b-a)</span></div>
+        <div class="eq"><span class="m">\frac1{b-a}\int_a^b f(x)\,\mathrm dx=f(\xi)</span></div>
+        <p class="hint">几何意义：曲边梯形的面积等于同底、同高的某个矩形的面积。右式就是 f 在 [a,b] 上的<b>平均值</b>；<span class="m">f</span> 连续才保证 ξ 存在。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.5</span><h3>变上限积分与求导</h3></div>
+        <div class="eq"><span class="m">\Phi(x)=\int_a^x f(t)\,\mathrm dt\ \Rightarrow\ \Phi'(x)=f(x)</span></div>
+        <div class="eq"><span class="m">\frac{\mathrm d}{\mathrm dx}\int_{\psi(x)}^{\varphi(x)}f(t)\,\mathrm dt=f(\varphi)\varphi'-f(\psi)\psi'</span></div>
+        <div class="eq"><span class="m">\frac{\mathrm d}{\mathrm dx}\int_x^a f(t)\,\mathrm dt=-f(x)</span></div>
+        <p class="hint">f 连续时 Φ 可导，且 Φ 是 f 的一个原函数。变限求导：<b>代入上限 × 上限导 − 代入下限 × 下限导</b>。被积函数还含 x 时（如 <span class="m">\int_0^x(x-t)f(t)\,\mathrm dt</span>），先把 x 提出积分号或换元，拆成不含 x 的积分再求导。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.6</span><h3>牛顿-莱布尼茨公式</h3></div>
+        <div class="eq"><span class="m">\int_a^b f(x)\,\mathrm dx=F(b)-F(a)=\Big[F(x)\Big]_a^b</span></div>
+        <p class="hint">条件：<span class="m">f\in C[a,b]</span>，F 是 f 的<b>任一个</b>原函数。它把定积分与不定积分连起来：先求原函数，再「上限代入 − 下限代入」。定积分结果是一个数，不要把 +C 带进最终答案。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.7</span><h3>定积分的换元法</h3></div>
+        <div class="eq"><span class="m">\int_a^b f(x)\,\mathrm dx=\int_\alpha^\beta f(\varphi(t))\,\varphi'(t)\,\mathrm dt</span></div>
+        <div class="eq"><span class="m">\int_{-a}^a f(x)\,\mathrm dx=\begin{cases}0,&f\ \text{为奇函数}\\[1mm]2\int_0^a f(x)\,\mathrm dx,&f\ \text{为偶函数}\end{cases}</span></div>
+        <p class="hint">其中 <span class="m">\varphi(\alpha)=a,\ \varphi(\beta)=b</span>，φ 在 [α,β] 上单值、连续可导。<b>换元必换限</b>：上限对上限、下限对下限；不必回代，换限后直接算。奇偶性公式能省一半以上的计算。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.8</span><h3>定积分的分部积分</h3></div>
+        <div class="eq"><span class="m">\int_a^b u\,\mathrm dv=\Big[uv\Big]_a^b-\int_a^b v\,\mathrm du</span></div>
+        <p class="hint">选 u 仍按「反对幂指三」。定积分分部时，边界项 <span class="m">[uv]_a^b</span> 要一并算出；即使为 0 也要写。循环型最后移项时记得除系数。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.9</span><h3>华里士公式（点火公式）</h3></div>
+        <div class="eq"><span class="m">I_n=\int_0^{\pi/2}\sin^n x\,\mathrm dx=\int_0^{\pi/2}\cos^n x\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">I_n=\begin{cases}\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac12\cdot\dfrac{\pi}{2},&n\ \text{为偶数}\\[2mm]\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac23\cdot1,&n\ \text{为奇数}\end{cases}</span></div>
+        <div class="eq"><span class="m">\int_0^{\pi}\sin^n x\,\mathrm dx=2I_n,\qquad \int_0^{2\pi}\sin^n x\,\mathrm dx=\begin{cases}0,&n\ \text{奇}\\4I_n,&n\ \text{偶}\end{cases}</span></div>
+        <p class="hint">口诀「<b>偶乘 π/2，奇乘 1</b>」；<span class="m">n=0</span> 时结果为 <span class="m">\pi/2</span>，<span class="m">n=1</span> 时为 1。在 [0,π] 上 sin 的图形关于 π/2 对称，所以总是 2Iₙ；[0,2π] 上奇次幂抵消为 0。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.10</span><h3>无穷区间上的反常积分</h3></div>
+        <div class="eq"><span class="m">\int_a^{+\infty}f\,\mathrm dx=\lim_{t\to+\infty}\int_a^t f\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">\int_{-\infty}^b f\,\mathrm dx=\lim_{t\to-\infty}\int_t^b f\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">\int_{-\infty}^{+\infty} f\,\mathrm dx=\int_{-\infty}^c f\,\mathrm dx+\int_c^{+\infty} f\,\mathrm dx</span></div>
+        <p class="hint">极限存在（有限）则收敛，否则发散。<b>正负无穷要用两个独立的极限</b>；右端两段都收敛才收敛，不是对称的主值极限。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.11</span><h3>瑕积分（无界函数的反常积分）</h3></div>
+        <div class="eq"><span class="m">\int_a^b f\,\mathrm dx=\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^b f\,\mathrm dx\quad(\text{瑕点在 }a)</span></div>
+        <div class="eq"><span class="m">\int_a^b f\,\mathrm dx=\lim_{\varepsilon\to0^+}\int_a^{b-\varepsilon} f\,\mathrm dx\quad(\text{瑕点在 }b)</span></div>
+        <p class="hint">瑕点：被积函数无界的点。瑕点在区间内部时，<b>拆成两段分别独立判敛</b>；一段发散就算整个发散。先判敛散、再决定是否计算，常用等价无穷小或比较判别法。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">5.12</span><h3>p 积分（比较的尺子）</h3></div>
+        <div class="eq"><span class="m">\int_1^{+\infty}\frac{\mathrm dx}{x^p}\ \text{收敛}\iff p>1</span></div>
+        <div class="eq"><span class="m">\int_0^1\frac{\mathrm dx}{x^p}\ \text{收敛}\iff p&lt;1</span></div>
+        <p class="hint">无穷远要 <span class="m">p>1</span>，0 附近要 <span class="m">p&lt;1</span>，方向相反，别记混。这两个是最常用的比较基准：与它们比较，用等价无穷小找同阶的 <span class="m">1/x^p</span>。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 06 定积分的应用 ================= -->
+  <section class="ch" id="c6">
+    <div class="ch__head">
+      <div class="ch__num">06</div>
+      <div>
+        <h2 class="ch__h2">定积分的应用</h2>
+        <p class="ch__sub">§6.1–§6.3 元素法 · 面积 · 体积 · 弧长 · 物理应用</p>
+      </div>
+      <div class="ch__rule"></div>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.1</span><h3>定积分的元素法</h3></div>
+        <div class="eq"><span class="m">U=\int_a^b \mathrm dU,\qquad \mathrm dU\approx f(x)\,\mathrm dx</span></div>
+        <p class="hint">四步：① 选积分变量 x 与区间 [a,b]；② 在 x 处取小区间 [x, x+dx]，用「以直代曲、以常代变」写出微元 dU；③ 积分得 U；④ 检查量纲与符号。关键是把 dU 写成 x 的函数乘 dx。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.2</span><h3>平面图形的面积（直角坐标）</h3></div>
+        <div class="eq"><span class="m">A=\int_a^b |f(x)-g(x)|\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">A=\int_c^d |x_R(y)-x_L(y)|\,\mathrm dy</span></div>
+        <div class="eq"><span class="m">A=\int_a^b y\,\mathrm dx=\int_\alpha^\beta y(t)x'(t)\,\mathrm dt</span></div>
+        <p class="hint">先画图、求交点定限：对 x 积分用<b>上减下</b>，对 y 积分用<b>右减左</b>。被积函数的上下（左右）位置变了要分段积分；参数方程面积公式注意 t 的走向与 x(t) 单调对应。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.3</span><h3>极坐标面积</h3></div>
+        <div class="eq"><span class="m">A=\frac12\int_\alpha^\beta r^2(\theta)\,\mathrm d\theta</span></div>
+        <div class="eq"><span class="m">A=\frac12\int_\alpha^\beta\big[r_{\text{外}}^2(\theta)-r_{\text{内}}^2(\theta)\big]\,\mathrm d\theta</span></div>
+        <p class="hint">扇形面积微元 <span class="m">\mathrm dA=\frac12r^2\,\mathrm d\theta</span>。先找边界曲线的交点定角度范围；被积函数是 <span class="m">r^2</span>，不是 r。求两曲线之间的面积：外² − 内²。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.4</span><h3>旋转体体积：圆盘法</h3></div>
+        <div class="eq"><span class="m">V_x=\int_a^b\pi[f(x)]^2\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">V_y=\int_c^d\pi[g(y)]^2\,\mathrm dy\quad(\text{曲线 }x=g(y)\text{ 绕 }y\text{ 轴})</span></div>
+        <div class="eq"><span class="m">V=\pi\int_a^b\big[f^2(x)-g^2(x)\big]\,\mathrm dx\quad(\text{两曲线间绕 }x\text{ 轴})</span></div>
+        <p class="hint">截面是圆：面积 <span class="m">\pi R^2</span>（默认 <span class="m">f(x)\ge0</span>，变号时按图形分段）。绕哪根轴，就把哪个方向的距离当半径，并沿该轴的方向积分；上下两条曲线之间绕轴旋转时用「外半径² − 内半径²」，注意别漏 π。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.5</span><h3>旋转体体积：柱壳法</h3></div>
+        <div class="eq"><span class="m">V_y=2\pi\int_a^b x\,f(x)\,\mathrm dx\quad(0\le a&lt;b,\ f(x)\ge0)</span></div>
+        <p class="hint">绕 y 轴旋转、但被积函数对 x 更好积时用柱壳法：柱壳微元 <span class="m">2\pi x\cdot f(x)\,\mathrm dx</span>。绕 x 轴、对 y 积分时类似：<span class="m">2\pi\int_c^d y\,g(y)\,\mathrm dy</span>。圆盘法与柱壳法二选一，看哪个积分容易。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.6</span><h3>平行截面面积已知的体积</h3></div>
+        <div class="eq"><span class="m">V=\int_a^b A(x)\,\mathrm dx</span></div>
+        <p class="hint"><span class="m">A(x)</span> 是垂直于 x 轴的截面面积。取截面时把 x 看成「切刀」的位置：先求 <span class="m">A(x)</span>，再积分。特别地，若 <span class="m">A(x)</span> 与 x 无关，长为 L 时 <span class="m">V=A\cdot L</span>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.7</span><h3>平面曲线的弧长</h3></div>
+        <div class="eq"><span class="m">\mathrm ds=\sqrt{1+(y')^2}\,\mathrm dx,\qquad s=\int_a^b\sqrt{1+(y')^2}\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">\mathrm ds=\sqrt{(x'(t))^2+(y'(t))^2}\,\mathrm dt</span></div>
+        <div class="eq"><span class="m">x=x(t),\ y=y(t)\ \Rightarrow\ s=\int_\alpha^\beta\sqrt{x'^2+y'^2}\,\mathrm dt</span></div>
+        <p class="hint">弧微分就是「斜边」：<span class="m">\mathrm ds^2=\mathrm dx^2+\mathrm dy^2</span>。x 作积分变量用 <span class="m">\sqrt{1+(y')^2}</span>；参数方程直接用 <span class="m">x'^2+y'^2</span>，不必消参。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.8</span><h3>极坐标曲线的弧长</h3></div>
+        <div class="eq"><span class="m">x=r(\theta)\cos\theta,\qquad y=r(\theta)\sin\theta</span></div>
+        <div class="eq"><span class="m">\mathrm ds=\sqrt{r^2(\theta)+(r'(\theta))^2}\,\mathrm d\theta</span></div>
+        <div class="eq"><span class="m">s=\int_\alpha^\beta\sqrt{r^2+r'^2}\,\mathrm d\theta</span></div>
+        <p class="hint">由 <span class="m">\mathrm dx=\cos\theta\,\mathrm dr-r\sin\theta\,\mathrm d\theta</span>、<span class="m">\mathrm dy=\sin\theta\,\mathrm dr+r\cos\theta\,\mathrm d\theta</span> 平方相加得 <span class="m">\mathrm ds^2=\mathrm dr^2+r^2\mathrm d\theta^2</span>。角度用弧度。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">6.9</span><h3>定积分的物理应用</h3></div>
+        <div class="rows">
+          <div class="row"><span class="m">W=\int_a^b F(x)\,\mathrm dx</span><span class="row__note">变力沿直线做功</span></div>
+          <div class="row"><span class="m">W=\rho g\int_c^d y\,A(y)\,\mathrm dy</span><span class="row__note">抽水：y 为该层要提升的高度，A(y) 为截面</span></div>
+          <div class="row"><span class="m">F=\rho g\int_c^d y\,w(y)\,\mathrm dy</span><span class="row__note">水压力：y 为深度，w(y) 为宽度</span></div>
+          <div class="row"><span class="m">\mathrm dF=G\frac{m\,\mathrm dM}{r^2}</span><span class="row__note">引力：按坐标轴分解后积分</span></div>
+        </div>
+        <p class="hint">物理题一律用元素法：取微元 → 写 dW / dF → 按实际范围积分。抽水题的距离是每层水要被提升的高度，不是总水深；水压的压强是 ρgy。引力要分解到坐标轴，对称时可消去一个分量。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 07 微分方程 ================= -->
+  <section class="ch" id="c7">
+    <div class="ch__head">
+      <div class="ch__num">07</div>
+      <div>
+        <h2 class="ch__h2">微分方程</h2>
+        <p class="ch__sub">§7.1–§7.8 可分离变量 · 齐次 · 一阶线性 · 可降阶 · 常系数线性方程</p>
+      </div>
+      <div class="ch__rule"></div>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.1</span><h3>微分方程的基本概念</h3></div>
+        <div class="rows">
+          <div class="row"><span>微分方程</span><span class="row__note">含有未知函数导数的方程</span></div>
+          <div class="row"><span>阶</span><span class="row__note">方程中最高阶导数的阶数</span></div>
+          <div class="row"><span>通解</span><span class="row__note">含任意常数，独立常数个数 = 阶数</span></div>
+          <div class="row"><span>特解</span><span class="row__note">定出常数后的解；n 阶要 n 个初始条件</span></div>
+          <div class="row"><span>线性</span><span class="row__note">y 及其各阶导数都是一次的，系数只含 x</span></div>
+        </div>
+        <div class="eq"><span class="m">y'=f(x,y),\qquad y(x_0)=y_0</span></div>
+<div class="eq"><span class="m">y''=f(x,y,y'),\qquad y(x_0)=y_0,\quad y'(x_0)=y_0'</span></div>
+        <p class="hint">「解」= 代入后成为恒等式的函数。通解不一定包含所有解（可能漏掉奇解）。注意「齐次」有两种意思：一阶线性里指 <span class="m">Q=0</span>；齐次方程里指 <span class="m">y'=\varphi(y/x)</span>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.2</span><h3>可分离变量的微分方程</h3></div>
+        <div class="eq"><span class="m">\frac{\mathrm dy}{\mathrm dx}=f_1(x)f_2(y)\ \Longleftrightarrow\ \frac{\mathrm dy}{f_2(y)}=f_1(x)\,\mathrm dx</span></div>
+        <div class="eq"><span class="m">\int\frac{\mathrm dy}{f_2(y)}=\int f_1(x)\,\mathrm dx+C</span></div>
+        <p class="hint">先分离再积分：左边只留 y，右边只留 x。除以 <span class="m">f_2(y)</span> 时若 <span class="m">f_2(y_0)=0</span>，<b>y=y₀ 也是解</b>，要检查是否已含在通解里。得到的常是隐式通解，能解出 y 就显化。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.3</span><h3>齐次方程</h3></div>
+        <div class="eq"><span class="m">\frac{\mathrm dy}{\mathrm dx}=\varphi\!\left(\frac yx\right)</span></div>
+        <div class="eq"><span class="m">u=\frac yx,\quad y=ux\ \Rightarrow\ x\frac{\mathrm du}{\mathrm dx}=\varphi(u)-u</span></div>
+        <p class="hint">代换后化为可分离方程：<span class="m">\int\frac{\mathrm du}{\varphi(u)-u}=\ln|Cx|</span>。分子分母同次的齐次分式也属此类。除以 <span class="m">\varphi(u)-u</span> 时注意检查 <span class="m">\varphi(u_0)=u_0</span> 对应的解是否漏掉。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.4</span><h3>一阶线性微分方程</h3></div>
+        <div class="eq"><span class="m">y'+P(x)y=Q(x)</span></div>
+        <div class="eq"><span class="m">y=e^{-\int P\,\mathrm dx}\left[\int Q(x)e^{\int P\,\mathrm dx}\,\mathrm dx+C\right]</span></div>
+        <p class="hint">先化成标准形（y′ 的系数为 1）再读 P、Q。两处 <span class="m">\int P\,\mathrm dx</span> 取同一个原函数（不加常数），外层积分也不加常数，<b>C 只加一次</b>。若 x 是未知函数、y 是自变量，把 P、Q 换成 y 的函数同法处理。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.5</span><h3>伯努利方程</h3></div>
+        <div class="eq"><span class="m">y'+P(x)y=Q(x)y^{n}\qquad(n\ne0,1)</span></div>
+        <div class="eq"><span class="m">z=y^{1-n}\ \Rightarrow\ z'+(1-n)P(x)z=(1-n)Q(x)</span></div>
+        <p class="hint">先除以 <span class="m">y^n</span> 再代换，化为一阶线性方程；系数 <span class="m">(1-n)</span> 不要漏。解出 z 后要回代 <span class="m">y^{1-n}=z</span>；<span class="m">n>0</span> 时 <span class="m">y=0</span> 也是解，需单独补上。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.6</span><h3>可降阶的高阶微分方程</h3></div>
+        <div class="rows">
+          <div class="row"><span class="m">y^{(n)}=f(x)</span><span class="row__note">连续积分 n 次，每次添一个常数</span></div>
+          <div class="row"><span class="m">y''=f(x,y')\ (\text{缺 }y)</span><span class="row__note">令 p=y′，p′=f(x,p)，再积分 y=∫p dx+C₂</span></div>
+          <div class="row"><span class="m">y''=f(y,y')\ (\text{缺 }x)</span><span class="row__note">令 p=y′，p dp/dy=f(y,p)</span></div>
+        </div>
+        <div class="eq"><span class="m">\text{缺 }x:\quad y''=\frac{\mathrm dp}{\mathrm dx}=\frac{\mathrm dp}{\mathrm dy}\frac{\mathrm dy}{\mathrm dx}=p\frac{\mathrm dp}{\mathrm dy}</span></div>
+        <p class="hint">缺 x 时 p 的自变量是 y，<b>多乘一个 p</b>；缺 y 时 p 的自变量是 x，直接 <span class="m">p'</span>。解出 p 后还要再积分一次才得到 y。若缺的是 <span class="m">y,y',\cdots,y^{(k-1)}</span>，令 <span class="m">p=y^{(k)}</span> 可降 k 阶。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.7</span><h3>线性微分方程解的结构（齐次）</h3></div>
+        <div class="eq"><span class="m">y''+P(x)y'+Q(x)y=0</span></div>
+        <div class="rows">
+          <div class="row"><span class="m">y_1,y_2\ \text{是解}\Rightarrow C_1y_1+C_2y_2\ \text{是解}</span><span class="row__note">叠加原理</span></div>
+          <div class="row"><span class="m">y_1,y_2\ \text{线性无关}\Rightarrow y=C_1y_1+C_2y_2\ \text{是通解}</span></div>
+          <div class="row"><span class="m">\frac{y_1}{y_2}\ne\text{常数}\iff \text{线性无关}</span></div>
+        </div>
+        <p class="hint">n 阶齐次线性方程的通解 = n 个线性无关特解的线性组合。判定线性无关：两函数看比值是否为常数（或 Wronskian <span class="m">W=y_1y_2'-y_1'y_2\ne0</span>）。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.8</span><h3>线性微分方程解的结构（非齐次）</h3></div>
+        <div class="eq"><span class="m">y''+P(x)y'+Q(x)y=f(x)</span></div>
+        <div class="eq"><span class="m">y=Y+y^{*}\qquad(Y\ \text{对应齐次通解},\ y^{*}\ \text{一个特解})</span></div>
+        <div class="rows">
+          <div class="row"><span>两个非齐次特解之差</span><span class="row__note">是对应齐次方程的解</span></div>
+          <div class="row"><span class="m">f=f_1+f_2</span><span class="row__note">分别求特解 y₁*、y₂*，则 y₁*+y₂* 是原方程特解</span></div>
+        </div>
+        <p class="hint">n 阶同样成立。已知几个特解求通解：任取一个作 y*，其余与它作差得齐次解，再取其中线性无关的两个来组合。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.9</span><h3>常系数齐次线性方程：特征方程</h3></div>
+        <div class="eq"><span class="m">y''+py'+qy=0\quad(p,q\ \text{为常数})</span></div>
+        <div class="eq"><span class="m">y=e^{rx}\ \Rightarrow\ r^2+pr+q=0</span></div>
+        <p class="hint">把求导变成解一元二次方程：先写特征方程，求根 <span class="m">r</span>，再按 7.10 的三种情形写通解。因为 <span class="m">y=e^{rx}</span> 求导只是乘 r，所以代入后得到的是 r 的代数方程。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.10</span><h3>特征根的三种情形（核心表）</h3></div>
+        <table class="tbl tbl--stack">
+          <thead><tr><th>特征根（Δ=p²−4q）</th><th>通解</th></tr></thead>
+          <tbody>
+            <tr><td>两不等实根 r₁≠r₂（Δ&gt;0）</td><td><span class="m">y=C_1e^{r_1x}+C_2e^{r_2x}</span></td></tr>
+            <tr><td>两相等实根 r（Δ=0）</td><td><span class="m">y=(C_1+C_2x)e^{rx}</span></td></tr>
+            <tr><td>共轭复根 α±iβ（Δ&lt;0）</td><td><span class="m">y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)</span></td></tr>
+          </tbody>
+        </table>
+        <p class="hint">其中 <span class="m">\alpha=-\frac p2</span>，<span class="m">\beta=\frac{\sqrt{4q-p^2}}2</span>（先求 α，再由 β²=q−α² 求 β 更稳）。二重根别漏乘 x；复根别漏写 <span class="m">e^{\alpha x}</span> 和频率 β。由通解反求方程：把根代回 <span class="m">(r-r_1)(r-r_2)=0</span> 展开。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.11</span><h3>n 阶常系数齐次线性方程</h3></div>
+        <div class="eq"><span class="m">y^{(n)}+P_1y^{(n-1)}+\cdots+P_{n-1}y'+P_ny=0</span></div>
+<div class="eq"><span class="m">r^n+P_1r^{n-1}+\cdots+P_{n-1}r+P_n=0</span></div>
+        <table class="tbl tbl--stack">
+          <thead><tr><th>特征方程的根</th><th>通解中的对应项</th></tr></thead>
+          <tbody>
+            <tr><td>单实根 r</td><td><span class="m">Ce^{rx}</span></td></tr>
+            <tr><td>k 重实根 r</td><td><span class="m">(C_1+C_2x+\cdots+C_kx^{k-1})e^{rx}</span></td></tr>
+            <tr><td>单共轭复根 α±iβ</td><td><span class="m">e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)</span></td></tr>
+            <tr><td>k 重共轭复根 α±iβ</td><td><span class="m">e^{\alpha x}\big[P_{k-1}(x)\cos\beta x+Q_{k-1}(x)\sin\beta x\big]</span></td></tr>
+          </tbody>
+        </table>
+        <p class="hint">其中 Pₖ₋₁、Qₖ₋₁ 是 k−1 次待定多项式（各含 k 个常数）。k 重根配 k−1 次多项式，同时给出 k 个任意常数；写完数一数任意常数的个数是否等于阶数。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.12</span><h3>常系数非齐次：e<sup>λx</sup>P<sub>m</sub>(x) 型</h3></div>
+        <div class="eq"><span class="m">f(x)=e^{\lambda x}P_m(x)\ \Rightarrow\ y^{*}=x^{k}Q_m(x)e^{\lambda x}</span></div>
+        <table class="tbl tbl--stack">
+          <thead><tr><th>λ 与特征根的关系</th><th>k</th><th>特解形式</th></tr></thead>
+          <tbody>
+            <tr><td>不是特征根</td><td>0</td><td><span class="m">Q_m(x)e^{\lambda x}</span></td></tr>
+            <tr><td>单根</td><td>1</td><td><span class="m">xQ_m(x)e^{\lambda x}</span></td></tr>
+            <tr><td>重根</td><td>2</td><td><span class="m">x^2Q_m(x)e^{\lambda x}</span></td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Qₘ 是与 Pₘ <b>同次</b>的待定多项式；k 是 λ 作为特征根的重数。f 是多项式时 λ=0；f 是常数乘 <span class="m">e^{\lambda x}</span> 时 Q 设为常数。代入比较同次幂系数，最后写 <span class="m">y=Y+y^*</span>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.13</span><h3>常系数非齐次：三角型右端</h3></div>
+        <div class="eq"><span class="m">f(x)=e^{\lambda x}\big[P_l(x)\cos\omega x+P_n(x)\sin\omega x\big]</span></div>
+        <div class="eq"><span class="m">y^{*}=x^{k}e^{\lambda x}\big[R_m^{(1)}(x)\cos\omega x+R_m^{(2)}(x)\sin\omega x\big]</span></div>
+        <div class="rows">
+          <div class="row"><span class="m">m=\max(l,n)</span><span class="row__note">两个多项式都设到 m 次</span></div>
+          <div class="row"><span class="m">\lambda\pm i\omega\ \text{不是特征根}\Rightarrow k=0</span></div>
+          <div class="row"><span class="m">\lambda\pm i\omega\ \text{是特征根}\Rightarrow k=1</span><span class="row__note">k 为重数</span></div>
+        </div>
+        <p class="hint">即使右端只有 cos 或只有 sin，两项也都要设。判断 k 看的是 <b>λ±iω</b>，不是只看 λ。λ=0 时是纯三角函数；ω=0 时退化为类型一。通常 λ=0 的题最多。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">7.14</span><h3>一阶方程识别表</h3></div>
+        <table class="tbl tbl--stack">
+          <thead><tr><th>类型</th><th>标准形 / 判别</th><th>做法</th></tr></thead>
+          <tbody>
+            <tr><td>可分离变量</td><td>y′=f₁(x)f₂(y)</td><td>分离后两边积分</td></tr>
+            <tr><td>齐次方程</td><td>y′=φ(y/x)</td><td>u=y/x，化为可分离</td></tr>
+            <tr><td>一阶线性</td><td>y′+P(x)y=Q(x)</td><td>套通解公式（或常数变易）</td></tr>
+            <tr><td>伯努利</td><td>y′+P(x)y=Q(x)yⁿ</td><td><span class="m">z=y^{1-n}</span>，化为一阶线性</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">拿到题先问：几阶？能不能分离？能不能把 y/x、xy、x+y 看成整体？缺不缺项？常系数非齐次先求齐次通解 Y，再按右端设特解 y*。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= 08 三角公式全表 ================= -->
+  <section class="ch" id="c8">
+    <div class="ch__head">
+      <div class="ch__num">08</div>
+      <div>
+        <h2 class="ch__h2">三角公式全表</h2>
+        <p class="ch__sub">十四组 · 三角与反三角公式，积分里用得上的都在这里</p>
+      </div>
+      <div class="ch__rule"></div>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">8.1</span><h3>奇偶性与诱导公式</h3></div>
+        <div class="eq"><span class="m">\sin(-x)=-\sin x,\quad \cos(-x)=\cos x,\quad \tan(-x)=-\tan x</span></div>
+        <div class="eq"><span class="m">\sin(\pi-x)=\sin x,\qquad \cos(\pi-x)=-\cos x</span></div>
+        <div class="eq"><span class="m">\sin\!\left(\frac\pi2-x\right)=\cos x,\qquad \cos\!\left(\frac\pi2-x\right)=\sin x</span></div>
+        <p class="hint">sin 奇、cos 偶、tan 奇；π 看象限定正负，π/2 互为正余弦。口诀「奇变偶不变，符号看象限」对任意 <span class="m">k\cdot\frac\pi2</span> 都适用。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">8.2</span><h3>反三角函数恒等式</h3></div>
+        <div class="eq"><span class="m">\arcsin x+\arccos x=\frac\pi2,\qquad \arctan x+\operatorname{arccot}x=\frac\pi2</span></div>
+        <div class="eq"><span class="m">\sin(\arcsin x)=x,\quad \cos(\arccos x)=x,\quad \tan(\arctan x)=x</span></div>
+        <div class="eq"><span class="m">\arcsin(-x)=-\arcsin x,\qquad \arccos(-x)=\pi-\arccos x</span></div>
+        <div class="eq"><span class="m">\arctan(-x)=-\arctan x</span></div>
+        <p class="hint">定义域：arcsin / arccos 要求 <span class="m">|x|\le1</span>；arctan 对一切 x。反三角函数只取主值：<span class="m">\arcsin x\in[-\frac\pi2,\frac\pi2]</span>，<span class="m">\arccos x\in[0,\pi]</span>，<span class="m">\arctan x\in(-\frac\pi2,\frac\pi2)</span>。</p>
+      </article>
+
+      <article class="card">
+        <div class="card__h"><span class="card__no">8.3</span><h3>基本关系</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin\alpha\csc\alpha=1</span><span class="m">\cos\alpha\sec\alpha=1</span><span class="m">\tan\alpha\cot\alpha=1</span></div>
           <div class="row"><span class="m">\tan\alpha=\frac{\sin\alpha}{\cos\alpha}</span><span class="m">\cot\alpha=\frac{\cos\alpha}{\sin\alpha}</span></div>
@@ -849,7 +1440,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.2</span><h3>和差角</h3></div>
+        <div class="card__h"><span class="card__no">8.4</span><h3>和差角</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta</span></div>
           <div class="row"><span class="m">\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta</span></div>
@@ -859,7 +1450,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.3</span><h3>倍角</h3></div>
+        <div class="card__h"><span class="card__no">8.5</span><h3>倍角</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin2\alpha=2\sin\alpha\cos\alpha</span></div>
           <div class="row"><span class="m">\cos2\alpha=\cos^{2}\alpha-\sin^{2}\alpha=2\cos^{2}\alpha-1=1-2\sin^{2}\alpha</span></div>
@@ -869,7 +1460,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.4</span><h3>降幂</h3></div>
+        <div class="card__h"><span class="card__no">8.6</span><h3>降幂</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin^{2}\alpha=\frac{1-\cos2\alpha}{2}</span></div>
           <div class="row"><span class="m">\cos^{2}\alpha=\frac{1+\cos2\alpha}{2}</span></div>
@@ -882,7 +1473,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.5</span><h3>半角</h3></div>
+        <div class="card__h"><span class="card__no">8.7</span><h3>半角</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin\frac{\alpha}{2}=\pm\sqrt{\frac{1-\cos\alpha}{2}}</span></div>
           <div class="row"><span class="m">\cos\frac{\alpha}{2}=\pm\sqrt{\frac{1+\cos\alpha}{2}}</span></div>
@@ -892,7 +1483,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.6</span><h3>积化和差</h3></div>
+        <div class="card__h"><span class="card__no">8.8</span><h3>积化和差</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin\alpha\cos\beta=\frac{1}{2}\left[\sin(\alpha+\beta)+\sin(\alpha-\beta)\right]</span></div>
           <div class="row"><span class="m">\cos\alpha\sin\beta=\frac{1}{2}\left[\sin(\alpha+\beta)-\sin(\alpha-\beta)\right]</span></div>
@@ -903,18 +1494,18 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.7</span><h3>和差化积</h3></div>
+        <div class="card__h"><span class="card__no">8.9</span><h3>和差化积</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin A+\sin B=2\sin\frac{A+B}{2}\cos\frac{A-B}{2}</span></div>
           <div class="row"><span class="m">\sin A-\sin B=2\cos\frac{A+B}{2}\sin\frac{A-B}{2}</span></div>
           <div class="row"><span class="m">\cos A+\cos B=2\cos\frac{A+B}{2}\cos\frac{A-B}{2}</span></div>
           <div class="row"><span class="m">\cos A-\cos B=-2\sin\frac{A+B}{2}\sin\frac{A-B}{2}</span></div>
         </div>
-        <p class="hint">可由 5.6 倒推。<b>最后一行的负号独立存在</b>，是全表唯一的独立负号，抄写时写明显些。</p>
+        <p class="hint">可由 8.8 倒推。<b>最后一行的负号独立存在</b>，是全表唯一的独立负号，抄写时写明显些。</p>
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.8</span><h3>万能公式</h3></div>
+        <div class="card__h"><span class="card__no">8.10</span><h3>万能公式</h3></div>
         <div class="eq"><span class="m">t=\tan\frac{x}{2}</span></div>
         <div class="rows">
           <div class="row"><span class="m">\sin x=\frac{2t}{1+t^{2}}</span><span class="m">\cos x=\frac{1-t^{2}}{1+t^{2}}</span></div>
@@ -924,13 +1515,13 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.9</span><h3>辅助角</h3></div>
+        <div class="card__h"><span class="card__no">8.11</span><h3>辅助角</h3></div>
         <div class="eq"><span class="m">a\sin x+b\cos x=\sqrt{a^{2}+b^{2}}\,\sin(x+\varphi),\quad \tan\varphi=\frac{b}{a}</span></div>
         <p class="hint">用于 <span class="m">\int\frac{\mathrm{d}x}{a\sin x+b\cos x}</span> 型：合并后套 <span class="m">\int\csc u\,\mathrm{d}u=\ln|\csc u-\cot u|</span>。注意 <span class="m">\varphi</span> 的象限由 <span class="m">(a,b)</span> 的符号决定。</p>
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.10</span><h3>高频变形</h3></div>
+        <div class="card__h"><span class="card__no">8.12</span><h3>高频变形</h3></div>
         <div class="rows">
           <div class="row"><span class="m">1-\cos x=2\sin^{2}\frac{x}{2}</span></div>
           <div class="row"><span class="m">1+\cos x=2\cos^{2}\frac{x}{2}</span></div>
@@ -944,7 +1535,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card">
-        <div class="card__h"><span class="card__no">5.11</span><h3>三倍角</h3></div>
+        <div class="card__h"><span class="card__no">8.13</span><h3>三倍角</h3></div>
         <div class="rows">
           <div class="row"><span class="m">\sin3\alpha=3\sin\alpha-4\sin^{3}\alpha</span></div>
           <div class="row"><span class="m">\cos3\alpha=4\cos^{3}\alpha-3\cos\alpha</span></div>
@@ -953,7 +1544,7 @@ body.noresult .empty{display:block}
       </article>
 
       <article class="card card--wide">
-        <div class="card__h"><span class="card__no">5.12</span><h3>特殊角</h3></div>
+        <div class="card__h"><span class="card__no">8.14</span><h3>特殊角</h3></div>
         <table class="tbl">
           <thead><tr><th>x</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th></tr></thead>
           <tbody>
@@ -967,10 +1558,11 @@ body.noresult .empty{display:block}
 
     </div>
   </section>
-  <!-- ================= 06 附录 ================= -->
-  <section class="ch" id="c6">
+
+  <!-- ================= 09 附录 · 推导与查表 ================= -->
+  <section class="ch" id="c9">
     <div class="ch__head">
-      <div class="ch__num">06</div>
+      <div class="ch__num">09</div>
       <div>
         <h2 class="ch__h2">附录 · 推导与查表</h2>
         <p class="ch__sub">忘公式时按此现场推 · 做题时从这里入口</p>
@@ -1016,13 +1608,13 @@ body.noresult .empty{display:block}
         <table class="tbl tbl--stack">
           <thead><tr><th>遇到什么</th><th>用哪组</th><th>落到哪条基本积分</th></tr></thead>
           <tbody>
-            <tr><td><span class="m">\sin^{2},\ \cos^{2}</span></td><td>5.4 降幂</td><td><span class="m">\int\cos2x\,\mathrm{d}x</span></td></tr>
-            <tr><td><span class="m">\sin^{4},\ \cos^{4}</span></td><td>5.4 后两条</td><td>一次降到 <span class="m">\cos4x</span></td></tr>
+            <tr><td><span class="m">\sin^{2},\ \cos^{2}</span></td><td>8.6 降幂</td><td><span class="m">\int\cos2x\,\mathrm{d}x</span></td></tr>
+            <tr><td><span class="m">\sin^{4},\ \cos^{4}</span></td><td>8.6 后两条</td><td>一次降到 <span class="m">\cos4x</span></td></tr>
             <tr><td><span class="m">\sin^{n},\ \cos^{n}</span>（n 奇）</td><td>提一个凑微分</td><td><span class="m">\int u^{n}\mathrm{d}u</span></td></tr>
-            <tr><td><span class="m">\tan^{n},\ \sec^{n}</span></td><td>5.1 平方关系</td><td><span class="m">\int\sec^{2}x\,\mathrm{d}x=\tan x</span></td></tr>
-            <tr><td>三角乘积、频率不同</td><td>5.6 积化和差</td><td>化成和差后逐项积</td></tr>
-            <tr><td>分母含 <span class="m">1\pm\cos x</span></td><td>5.10 前两条</td><td><span class="m">\int\csc^{2}\frac{x}{2}</span></td></tr>
-            <tr><td>分母为一次三角式两项相加</td><td>5.9 辅助角</td><td><span class="m">\int\csc u\,\mathrm{d}u</span></td></tr>
+            <tr><td><span class="m">\tan^{n},\ \sec^{n}</span></td><td>8.3 平方关系</td><td><span class="m">\int\sec^{2}x\,\mathrm{d}x=\tan x</span></td></tr>
+            <tr><td>三角乘积、频率不同</td><td>8.8 积化和差</td><td>化成和差后逐项积</td></tr>
+            <tr><td>分母含 <span class="m">1\pm\cos x</span></td><td>8.12 前两条</td><td><span class="m">\int\csc^{2}\frac{x}{2}</span></td></tr>
+            <tr><td>分母为一次三角式两项相加</td><td>8.11 辅助角</td><td><span class="m">\int\csc u\,\mathrm{d}u</span></td></tr>
             <tr><td>有理式，分子次数低于分母</td><td>4.10 拆项</td><td>4.11 四种最简分式</td></tr>
             <tr><td>含 <span class="m">\sqrt{ax+b}</span> 或 <span class="m">\sqrt{\frac{ax+b}{cx+d}}</span></td><td>4.7 根式代换</td><td>化为有理函数</td></tr>
             <tr><td>分母次数偏高，又带根式</td><td>4.7 倒代换</td><td><span class="m">x=\frac{1}{t}</span></td></tr>
@@ -1044,10 +1636,6 @@ body.noresult .empty{display:block}
         <p class="hint">第 1、2 条本质是同一件事：<b>内层是 <span class="m">kx</span>，积分后要除 <span class="m">k</span></b>。乘在里面的系数一律取倒数提出来。第 5、6 条则是<b>动笔太快</b>：循环型移项前先合并同类项，有理式落笔前先看分子分母的次数。</p>
       </article>
 
-    </div>
-    <div class="foot">
-      <span>高等数学（第一学期）公式速查 · 逐条校对</span>
-      <span class="sign">© 2026 swt · AI 辅助生成</span>
     </div>
   </section>
 
@@ -1102,6 +1690,8 @@ body.noresult .empty{display:block}
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
   var totalEl = document.getElementById("nTotal");
   if (totalEl) totalEl.textContent = cards.length;
+  var nMathEl = document.getElementById("nMath");
+  if (nMathEl) nMathEl.textContent = document.querySelectorAll(".m").length;
 
   document.querySelectorAll(".ch").forEach(function(ch){
     var n = ch.querySelectorAll(".card").length;
