@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="高等数学第一学期公式手册，按九章编排，可离线阅读与自测。">
 <title>高等数学必背手册 · Calculus Cheatsheet</title>
 <style>
 :root{
@@ -73,29 +74,6 @@ main{padding:0 46px 140px 46px;min-width:0}
 .hero h1 small{display:block;font-size:.43em;color:var(--ink-3);letter-spacing:.02em;font-weight:400;margin-top:12px}
 .hero__meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink-2);align-items:center}
 .hero__meta b{font-family:var(--mono);font-size:14px;color:var(--ink)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--ink-2)}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
-.legend .l-must i{background:var(--must)}
-.legend .l-use i{background:var(--use)}
-.legend .l-know i{background:var(--know)}
-
-/* ---------- 工具栏 ---------- */
-.bar{
-  position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:9px;align-items:center;
-  padding:12px 0 12px;margin-bottom:6px;
-  background:linear-gradient(var(--paper) 62%,rgba(246,243,236,.86) 88%,rgba(246,243,236,0));
-}
-.search{position:relative;flex:1;min-width:180px;max-width:330px}
-.search input{
-  width:100%;height:36px;padding:0 34px 0 34px;border:1px solid var(--rule);border-radius:9px;
-  background:var(--card);font-family:var(--sans);font-size:14.5px;color:var(--ink);outline:none;
-}
-.search input:focus{border-color:var(--ink-2);box-shadow:0 0 0 3px rgba(28,27,24,.06)}
-.search svg{position:absolute;left:11px;top:10px;opacity:.42}
-.search kbd{
-  position:absolute;right:9px;top:9px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);
-  border:1px solid var(--rule);border-radius:4px;padding:0 5px;line-height:16px;background:var(--paper-2);
-}
 .chip{
   height:36px;padding:0 15px;border:1px solid var(--rule);border-radius:9px;background:var(--card);
   font-family:var(--sans);font-size:14px;color:var(--ink-2);cursor:pointer;display:inline-flex;
@@ -106,13 +84,6 @@ main{padding:0 46px 140px 46px;min-width:0}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip[aria-pressed="true"] b{color:rgba(255,255,255,.62)}
 .chip--test[aria-pressed="true"]{background:var(--must);border-color:var(--must)}
-.bar__sp{flex:1}
-.icon-btn{
-  height:36px;padding:0 14px;border:1px solid var(--rule);border-radius:9px;background:transparent;
-  font-family:var(--sans);font-size:14px;color:var(--ink-2);cursor:pointer;
-}
-.icon-btn:hover{background:var(--card);color:var(--ink)}
-
 /* ---------- 章节 ---------- */
 .ch{padding:40px 0 6px;scroll-margin-top:64px}
 .ch__head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
@@ -138,14 +109,6 @@ main{padding:0 46px 140px 46px;min-width:0}
 .card__h{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}
 .card__no{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;padding-top:1px}
 .card__h h3{font-family:var(--serif);font-size:17.5px;margin:0;font-weight:600;letter-spacing:.01em;flex:1;line-height:1.5}
-.tag{
-  flex:none;font-size:11px;line-height:18px;padding:0 7px;border-radius:4px;letter-spacing:.04em;
-  border:1px solid transparent;transform:translateY(-1px);
-}
-.tag--must{color:var(--must);background:var(--must-bg);border-color:rgba(173,51,39,.16)}
-.tag--use{color:var(--use);background:var(--use-bg);border-color:rgba(43,100,132,.16)}
-.tag--know{color:var(--know);background:var(--know-bg);border-color:rgba(107,114,86,.18)}
-
 /* ---------- 公式 ---------- */
 .rows{display:flex;flex-direction:column;gap:9px}
 .row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
@@ -181,20 +144,7 @@ main{padding:0 46px 140px 46px;min-width:0}
 body.test .rows>.row>.m,body.test .eq>.m,body.test .tbl .m{
   filter:blur(5.5px);cursor:pointer;user-select:none;transition:filter .16s ease;
 }
-body.test .rows>.row>.m.reveal,body.test .eq>.m.reveal,body.test .tbl .m.reveal,body.test .m:hover{filter:none}
-body.test .card__h::after{content:"";position:absolute;inset:0;pointer-events:none}
-
-/* ---------- 隐藏 ---------- */
-.is-hidden{display:none!important}
-.empty{
-  display:none;padding:60px 0;text-align:center;color:var(--ink-3);font-size:15px;
-}
-body.noresult .empty{display:block}
-
-/* ---------- 页脚 ---------- */
-.foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.foot .sign{font-family:var(--mono);font-size:11px;line-height:1.6;letter-spacing:.08em;color:#6b665c}
-
+body.test .rows>.row>.m.reveal,body.test .eq>.m.reveal,body.test .tbl .m.reveal{filter:none}
 /* ---------- 手机章节导航 ---------- */
 .mnav{
   display:none;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
@@ -216,7 +166,6 @@ body.noresult .empty{display:block}
   .wrap{grid-template-columns:1fr}
   .rail{display:none}
   main{padding:0 22px 100px}
-  .bar{position:static;background:none;padding-bottom:6px}
   .mnav{display:flex}
   html{scroll-padding-top:58px}
   .ch{scroll-margin-top:54px}
@@ -229,13 +178,7 @@ body.noresult .empty{display:block}
   .hero h1{font-size:29px;line-height:1.26;margin-bottom:10px}
   .hero h1 small{font-size:13px;line-height:1.58;margin-top:9px}
   .hero__meta{font-size:13px;gap:6px 14px}
-  .bar{gap:8px;padding:0 0 4px;justify-content:flex-end}
-  .search{flex:1 1 100%;min-width:0;max-width:none}
-  .search input{height:40px;font-size:15px;padding:0 12px 0 34px}
-  .search svg{top:13px}
-  .search kbd{display:none}
   .chip,.icon-btn{height:34px;font-size:13px;padding:0 12px}
-  .bar__sp{display:none}
   .mnav{margin:0 -15px;padding:9px 15px 8px}
   .mnav a{font-size:13px;padding:8px 12px}
   .ch{padding:26px 0 4px;scroll-margin-top:54px}
@@ -298,7 +241,7 @@ body.noresult .empty{display:block}
 @media print{
   :root{--paper:#fff;--card:#fff;--rule:#d6d0c2;--rule-2:#e8e3d6}
   body{background:#fff;background-image:none;font-size:11px}
-  .rail,.bar,.foot,.hero__actions{display:none!important}
+  .rail,.mnav,.foot,.experiments,#testBtn{display:none!important}
   .wrap{display:block;max-width:none}
   main{padding:0}
   .hero{padding:0 0 14px;border-bottom:1.5px solid #000}
@@ -316,11 +259,23 @@ body.noresult .empty{display:block}
   .tbl{font-size:11.5px}
   .tbl th{font-size:10.5px}
   .tbl td{padding:5px 7px 5px 0}
-  body.test .rows>.row>.m,body.test .eq>.m{filter:none!important}
+  body.test .m{filter:none!important}
   .hint{font-size:9.5px}
   .ch{break-before:auto}
   @page{margin:12mm 10mm}
 }
+#testBtn,.nav__a,.mnav a{min-height:44px}
+.mnav a,.experiments a{display:inline-flex;align-items:center;min-height:44px}
+.experiments{font-size:14px;margin-block:12px;color:var(--ink-2)}
+.experiments a{padding-inline:9px;color:var(--use);text-decoration:underline;text-underline-offset:4px}
+.foot{color:#6b665c;font-size:12px;margin-top:12px}
+@media(max-width:600px){
+  .tbl--stack td .m{display:block;min-width:0;max-width:100%;overflow-x:auto}
+}
+@media(max-width:350px){.tbl--stack td{display:block}.tbl--stack td::before{display:block}}
+@media print{.experiments,.mnav{display:none}}
+@media print{body.test .m{transition:none!important}}
+@media(prefers-reduced-motion:reduce){body.test .m{transition:none!important}}
 </style>
 </head>
 <body>
@@ -355,19 +310,9 @@ body.noresult .empty{display:block}
     </h1>
     <div class="hero__meta">
       <span>共 <b id="nTotal">—</b> 张卡片 · <b id="nMath">—</b> 条公式</span>
+      <button class="chip chip--test" id="testBtn" aria-pressed="false">自测模式</button>
     </div>
   </header>
-
-  <div class="bar">
-    <label class="search">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#1c1b18" stroke-width="1.5"/><path d="M10.8 10.8L14 14" stroke="#1c1b18" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="搜「降幂」「sec」「泰勒」…" autocomplete="off">
-      <kbd>/</kbd>
-    </label>
-    <span class="bar__sp"></span>
-    <button class="chip chip--test" id="testBtn" aria-pressed="false">自测模式</button>
-    <button class="icon-btn" id="printBtn">打印 / PDF</button>
-  </div>
 
   <nav class="mnav" id="mnav" aria-label="章节导航">
     <a href="#c1">01 极限与连续</a>
@@ -381,7 +326,6 @@ body.noresult .empty{display:block}
     <a href="#c9">09 附录</a>
   </nav>
 
-  <div class="empty">没有匹配的条目，换个关键词试试。</div>
   <!-- ================= 01 极限与连续 ================= -->
   <section class="ch" id="c1">
     <div class="ch__head">
@@ -780,6 +724,7 @@ body.noresult .empty{display:block}
 
       <article class="card card--wide">
         <div class="card__h"><span class="card__no">3.10</span><h3>七个常用展开式</h3></div>
+        <p class="hint">下列有限阶展开均取 x → 0。旁注区间指无穷级数的收敛条件。二项式在 |x| &lt; 1 内收敛，端点另判。α 为非负整数时，展开为有限多项式，对所有实数 x 成立。</p>
         <div class="rows">
           <div class="row"><span class="m">e^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\cdots+\frac{x^{n}}{n!}+o(x^{n})</span><span class="row__note">任意 x</span></div>
           <div class="row"><span class="m">\sin x=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\cdots+(-1)^{n-1}\frac{x^{2n-1}}{(2n-1)!}+o(x^{2n})</span><span class="row__note">奇函数·只奇次</span></div>
@@ -792,6 +737,7 @@ body.noresult .empty{display:block}
         </div>
         <p class="hint"><b>符号口诀</b>：<span class="m">\sin</span> 从 <span class="m">x</span> 起、正负交替、阶乘分母；<span class="m">\cos</span> 从 1 起、同上；<span class="m">\ln(1+x)</span> 各项分母是<b>次数本身</b>（无阶乘）；<span class="m">(1+x)^{\alpha}</span> 分子是一串递减因子。</p>
 
+        <nav class="experiments" aria-label="展开式实验">展开式实验　<a href="https://wtsswt.github.io/taylor-lab/#f=exp&amp;x0=0&amp;n=4" target="_blank" rel="noopener">eˣ ↗</a><a href="https://wtsswt.github.io/taylor-lab/#f=sin&amp;x0=0&amp;n=4" target="_blank" rel="noopener">sin x ↗</a><a href="https://wtsswt.github.io/taylor-lab/#f=cos&amp;x0=0&amp;n=4" target="_blank" rel="noopener">cos x ↗</a><a href="https://wtsswt.github.io/taylor-lab/#f=ln&amp;x0=0&amp;n=4" target="_blank" rel="noopener">ln(1+x) ↗</a><a href="https://wtsswt.github.io/taylor-lab/#f=pow&amp;x0=0&amp;n=4" target="_blank" rel="noopener">(1+x)ᵅ ↗</a><a href="https://wtsswt.github.io/taylor-lab/#f=inv&amp;x0=0&amp;n=4" target="_blank" rel="noopener">1/(1−x) ↗</a></nav>
         <h4>拉格朗日余项形式</h4>
         <div class="eq"><span class="m">R_{n}(x)=\frac{f^{(n+1)}(\theta x)}{(n+1)!}x^{n+1},\quad 0&lt;\theta&lt;1</span></div>
         <div class="rows">
@@ -1639,6 +1585,7 @@ body.noresult .empty{display:block}
     </div>
   </section>
 
+  <footer class="foot">© 2026 swt · AI 辅助生成</footer>
 </main>
 </div>
 
@@ -1657,7 +1604,6 @@ body.noresult .empty{display:block}
       if (!tex) return;
       var block = !!(el.parentElement && el.parentElement.classList.contains("eq"));
       if (block) tex = "\\displaystyle " + tex;
-      el.setAttribute("data-tex", tex);
       try {
         katex.render(tex, el, {
           throwOnError: false,
@@ -1699,58 +1645,28 @@ body.noresult .empty{display:block}
     if (em) em.textContent = n;
   });
 
-  /* ---------- 搜索 ---------- */
-  var query = "";
-  var body = document.body;
-
-  function apply(){
-    var shown = 0;
-    cards.forEach(function(c){
-      var ok = !query || (c.textContent + " " + (c.dataset.tex || "")).toLowerCase().indexOf(query) > -1;
-      c.classList.toggle("is-hidden", !ok);
-      if (ok) shown++;
-    });
-    document.querySelectorAll(".ch").forEach(function(ch){
-      var any = ch.querySelectorAll(".card:not(.is-hidden)").length > 0;
-      ch.classList.toggle("is-hidden", !any);
-    });
-    body.classList.toggle("noresult", shown === 0);
-    syncActive();   /* 过滤改变了文档高度，重算目录高亮 */
+  const testButton = document.getElementById("testBtn");
+  const answers = document.querySelectorAll(".rows>.row>.m,.eq>.m,.tbl .m");
+  testButton.onclick = () => {
+    const on = document.body.classList.toggle("test");
+    testButton.setAttribute("aria-pressed", String(on));
+    testButton.textContent = on ? "退出自测" : "自测模式";
+    for (const answer of answers) {
+      answer.classList.remove("reveal");
+      if (on) answer.setAttribute("tabindex","0");
+      else answer.removeAttribute("tabindex");
+    }
+  };
+  function reveal(event) {
+    if (!document.body.classList.contains("test")) return;
+    const formula = event.target.closest(".m");
+    if (!formula || !formula.hasAttribute("tabindex")) return;
+    event.preventDefault();
+    formula.classList.toggle("reveal");
   }
-
-  var input = document.getElementById("q");
-  input.addEventListener("input", function(){
-    query = input.value.trim().toLowerCase();
-    apply();
-  });
-
-  /* ---------- 自测模式 ---------- */
-  var testBtn = document.getElementById("testBtn");
-  testBtn.addEventListener("click", function(){
-    var on = body.classList.toggle("test");
-    testBtn.setAttribute("aria-pressed", String(on));
-    document.querySelectorAll(".m.reveal").forEach(function(m){ m.classList.remove("reveal"); });
-  });
-
-  document.addEventListener("click", function(e){
-    if (!body.classList.contains("test")) return;
-    var m = e.target.closest ? e.target.closest(".m") : null;
-    if (m && !m.closest(".hint")) m.classList.toggle("reveal");
-  });
-
-  /* ---------- 打印 ---------- */
-  document.getElementById("printBtn").addEventListener("click", function(){
-    window.print();
-  });
-
-  /* ---------- 快捷键 ---------- */
-  document.addEventListener("keydown", function(e){
-    if (e.key === "/" && document.activeElement !== input){
-      e.preventDefault(); input.focus(); input.select();
-    }
-    if (e.key === "Escape" && document.activeElement === input){
-      input.value = ""; query = ""; apply(); input.blur();
-    }
+  document.addEventListener("click",reveal);
+  document.addEventListener("keydown",e => {
+    if (e.key === "Enter" || e.key === " ") reveal(e);
   });
 
   /* ---------- 目录高亮 ---------- */
@@ -1775,7 +1691,6 @@ body.noresult .empty{display:block}
     if (!secs.length) return null;
     var line = refLine(), id = null;
     for (var i = 0; i < secs.length; i++){
-      if (!secs[i].getClientRects().length) continue;   /* 被搜索过滤隐藏的章节不参与 */
       if (secs[i].getBoundingClientRect().top <= line) id = secs[i].id;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
@@ -1815,7 +1730,6 @@ body.noresult .empty{display:block}
   });
   syncActive();
 
-  apply();
 })();
 </script>
 </body>
