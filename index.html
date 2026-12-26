@@ -141,6 +141,8 @@ main{padding:0 46px 140px 46px;min-width:0}
 .tbl--2col td{width:50%}
 
 /* ---------- 自测 ---------- */
+.recall{display:none}
+@media screen{body.test .recall{display:block;color:var(--ink-2);font-size:14px;margin:0 0 8px}}
 body.test .rows>.row>.m,body.test .eq>.m,body.test .tbl .m{
   filter:blur(5.5px);cursor:pointer;user-select:none;transition:filter .16s ease;
 }
@@ -340,6 +342,7 @@ body.test .rows>.row>.m.reveal,body.test .eq>.m.reveal,body.test .tbl .m.reveal{
 
       <article class="card card--wide">
         <div class="card__h"><span class="card__no">1.1</span><h3>极限的 ε-N / ε-δ 定义</h3></div>
+        <p class="recall">给定任意正误差，数列下标和自变量各要满足什么条件？</p>
         <div class="eq"><span class="m">\lim_{n\to\infty}x_n=a\iff \forall\varepsilon>0,\ \exists N,\ n>N\Rightarrow |x_n-a|&lt;\varepsilon</span></div>
         <div class="eq"><span class="m">\lim_{x\to x_0}f(x)=A\iff \forall\varepsilon>0,\ \exists\delta>0,\ 0&lt;|x-x_0|&lt;\delta\Rightarrow |f(x)-A|&lt;\varepsilon</span></div>
         <div class="rows">
@@ -388,6 +391,7 @@ body.test .rows>.row>.m.reveal,body.test .eq>.m.reveal,body.test .tbl .m.reveal{
 
       <article class="card">
         <div class="card__h"><span class="card__no">1.6</span><h3>两个重要极限</h3></div>
+        <p class="recall">一个从正弦与角度的比值出发，另一个从趋近于 1 的底数出发。分别写出极限。</p>
         <div class="eq"><span class="m">\lim_{x\to 0}\frac{\sin x}{x}=1</span></div>
         <div class="eq"><span class="m">\lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{x}=e</span></div>
         <div class="eq"><span class="m">\lim_{x\to 0}(1+x)^{\frac{1}{x}}=e</span></div>
@@ -659,6 +663,7 @@ body.test .rows>.row>.m.reveal,body.test .eq>.m.reveal,body.test .tbl .m.reveal{
 
       <article class="card">
         <div class="card__h"><span class="card__no">3.2</span><h3>拉格朗日中值定理</h3></div>
+        <p class="recall">割线斜率等于哪一点的切线斜率？先写区间上的条件。</p>
         <div class="eq"><span class="m">f(b)-f(a)=f'(\xi)(b-a),\qquad \xi\in(a,b)</span></div>
         <div class="eq"><span class="m">f(x+\Delta x)-f(x)=f'(x+\theta\Delta x)\Delta x,\quad 0&lt;\theta&lt;1</span></div>
         <p class="hint">罗尔定理的「斜置」版。证明不等式或估计差：写成 <span class="m">f(b)-f(a)=f'(\xi)(b-a)</span> 后对 <span class="m">f'(\xi)</span> 放缩。条件仍是闭区间连续、开区间可导（不必再用 <span class="m">f(a)=f(b)</span>）。</p>
@@ -666,6 +671,7 @@ body.test .rows>.row>.m.reveal,body.test .eq>.m.reveal,body.test .tbl .m.reveal{
 
       <article class="card">
         <div class="card__h"><span class="card__no">3.3</span><h3>柯西中值定理</h3></div>
+        <p class="recall">两个函数在同一区间上的增量与导数有什么关系？</p>
         <div class="eq"><span class="m">\frac{f(b)-f(a)}{F(b)-F(a)}=\frac{f'(\xi)}{F'(\xi)},\qquad \xi\in(a,b)</span></div>
         <p class="hint">条件：<span class="m">f,F\in C[a,b]</span>，在 <span class="m">(a,b)</span> 可导，<span class="m">F'(x)\ne0</span>。注意它不是「两个拉格朗日相除」（分子分母的 ξ 未必相同）；<span class="m">F(x)=x</span> 时退化为拉格朗日。它也是洛必达法则的来源。</p>
       </article>
@@ -688,6 +694,7 @@ body.test .rows>.row>.m.reveal,body.test .eq>.m.reveal,body.test .tbl .m.reveal{
 
       <article class="card">
         <div class="card__h"><span class="card__no">3.5</span><h3>洛必达法则</h3></div>
+        <p class="recall">先判断未定式，再写求导前后的两个极限。</p>
         <div class="eq"><span class="m">\frac00\ \text{或}\ \frac\infty\infty:\quad \lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}</span></div>
         <div class="rows">
           <div class="row"><span>条件</span><span class="row__note">f,g→0 或 →∞；去心邻域可导；g′≠0；右端极限存在（或 ∞）</span></div>
